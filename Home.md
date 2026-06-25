@@ -4,7 +4,7 @@
 
 # Cookie Clicker Companion
 
-Cookie Clicker Companion is a mod that automates the repetitive tasks in Cookie Clicker — clicking golden cookies, purchasing buildings, training your dragon — so you can focus on strategy rather than constant clicking. It never modifies your progression, never suppresses achievements (the dragon's final "Here be dragon" achievement fires normally), and leaves you fully in control of every meaningful decision.
+Cookie Clicker Companion is a mod that automates the repetitive tasks in Cookie Clicker — clicking golden cookies, purchasing buildings, training your dragon — so you can focus on strategy rather than constant clicking. It never modifies your saved values or injects cookies, and leaves you fully in control of every meaningful decision. That said, because it plays on your behalf, it does affect achievements: some become trivially easy, others (like "Neverclick") become impossible while the mod runs. See [FAQ](FAQ) for the full picture.
 
 Your settings (which automations are on, your custom ratio colors) are saved inside your Cookie Clicker save file and restored automatically each session. No need to reconfigure after reloading the game.
 
@@ -26,3 +26,4 @@ Every feature can be turned on or off individually. Nothing is forced.
 - [Auto Buy and Profitability](Auto-Buy-and-Profitability) — how the mod decides what to buy, including the math
 - [Interface](Interface) — guide to the Companion panel
 - [Localization](Localization) — supported languages and how to contribute a translation
+- [FAQ](FAQ) — common questions about cheating, achievements, compatibility, and setup

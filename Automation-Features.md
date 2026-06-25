@@ -32,7 +32,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **What it does:** Clicks the large cookie in the center of the screen continuously.
 
-**How often:** Roughly **ten times per second** — one click every 100 ms. This is the fastest interval the mod uses. The mod also resets the game's internal autoclicker detection flag after each click, so your achievements remain intact.
+**How often:** Roughly **ten times per second** — one click every 100 ms. This is the fastest interval the mod uses. The mod resets the game's internal autoclicker detection counter after each click, which means it never triggers the "Uncanny clicker" achievement — but that reset does not protect your achievements in general. Because the mod clicks the big cookie for you, the "Neverclick" and "True Neverclick" achievements (which require never clicking the big cookie in a run) become impossible to earn while this feature is on. See [FAQ](FAQ) for the full picture on achievements.
 
 > 🔍 Implementation: [`main.js` L166–L172](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L166-L172)
 

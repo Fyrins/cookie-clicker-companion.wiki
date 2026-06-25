@@ -1,0 +1,86 @@
+# FAQ
+
+---
+
+## Is this mod cheating? Will it ruin my achievements?
+
+The mod never injects cookies, never edits your save values, and never touches your score — the game itself would not consider it cheating in that sense, and the shadow achievement "Cheated cookies taste awful" is never triggered.
+
+However, the mod does play on your behalf, which has real consequences for achievements:
+
+- **Some achievements become trivially easy.** Steam achievements that normally require hours of clicking can unlock with far less effort. Many players consider this unsporting, and it makes leaderboard comparisons meaningless.
+- **Some achievements become impossible** while certain features are active. "Neverclick" and "True Neverclick" require never clicking the big cookie during a run — impossible if Big Cookie auto-click is on. "Hardcore" requires never buying upgrades — impossible if Auto Buy is on.
+- **"Uncanny clicker"** (click the big cookie very fast) is never earned or lost by the mod: it resets the click-speed counter on each auto-click, so that achievement stays in its current state.
+- **The shadow achievement "Third-party"** (use a mod) is granted by the web version of the game only, never on Steam.
+
+Bottom line: the save file stays clean from the game's perspective, but the mod plays for you. Avoid enabling automation if you care about fair records or milestone integrity.
+
+---
+
+## Does it work on the web version, or only Steam? On both Mac and Windows?
+
+The mod is installed as a **Steam local mod** and works on the Steam version of Cookie Clicker on both Windows and Mac. Installation paths are described in the README.
+
+It is not designed for the browser (web) version of the game.
+
+---
+
+## The Companion panel doesn't show up after I enable the mod — what should I check?
+
+1. Make sure the mod folder is in the correct location (`mods/local/` inside your Cookie Clicker Steam directory).
+2. In the game, open the menu and go to **Manage mods**. Confirm the mod is listed and has a checkmark.
+3. Use **Save & Reload** (in the same menu) to fully restart the game with the mod active. A plain page refresh is not enough.
+
+If the panel still doesn't appear after these steps, check the browser console (web) or the Steam overlay console for error messages.
+
+---
+
+## How do I change the language?
+
+You don't need to. The mod detects the language Cookie Clicker is currently running in and switches automatically. If your language is not supported, it falls back to English.
+
+To add a translation, see the [Localization](Localization) page.
+
+---
+
+## Why didn't Auto Buy purchase a certain upgrade?
+
+Auto Buy intentionally skips upgrades that trigger irreversible game-state changes tied to the Grandmapocalypse — things like "Communal Brainsweep", "Elder Pact", and similar upgrades that permanently lock you into an end-of-game path.
+
+The one exception is **"One Mind"** (the upgrade that starts the Grandmapocalypse). Auto Buy will purchase it only if you have turned on the dedicated **One Mind** toggle in the Companion panel. That toggle is off by default.
+
+---
+
+## Does Auto Buy ascend or buy heavenly upgrades for me?
+
+No. Auto Buy operates only within your current run. It buys buildings and store upgrades from the regular shop. It does not ascend, does not spend prestige points, and does not purchase heavenly upgrades on the ascension screen.
+
+---
+
+## Will a Steam update delete the mod?
+
+No. Local mods are stored in a separate folder that Steam updates do not touch. Your mod files will remain after a game update.
+
+That said, a major Cookie Clicker update may change parts of the game the mod relies on. If something stops working after an update, check the mod's GitHub page for a new release and replace your mod folder with the updated version.
+
+---
+
+## Can I customize the colours of the store ratios?
+
+Yes. The Companion panel includes three color pickers — one for the worst ratio, one for the middle range, and one for the best ratio. Changes take effect immediately in the shop.
+
+---
+
+## How do I update the mod?
+
+Download the latest release from the mod's GitHub Releases page and replace your existing mod folder with the new one. Your in-game settings are saved inside your Cookie Clicker save file, so they are not lost when you update the mod files.
+
+---
+
+## Is my save safe?
+
+Yes. The mod stores its settings (which automations are on, your custom colors) inside your Cookie Clicker save file. It reads game state to make decisions, but it never writes cookie counts, achievement flags, or any other game values. If you remove the mod, your save is exactly as the vanilla game left it.
+
+---
+
+[← Home](Home)
