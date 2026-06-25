@@ -22,7 +22,7 @@ The result is a normalized score. You can read it as "extra cookies per second g
 
 **Special case:** If you do not yet own any copy of a building (you have never bought it), the production per unit cannot be measured from actual output, so the mod uses the building's base cookie-per-second value provided by the game instead.
 
-> 🔍 Ratio formula and synergy calculation: [`main.js` L443–L483](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L443-L483)
+> 🔍 Ratio formula and synergy calculation: [`main.js` L480–L520](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L480-L520)
 
 ---
 
@@ -69,7 +69,7 @@ Each check (roughly twice per second), the mod runs three steps in order:
 
 **Step 3 — Buy the best building.** If the highest-ratio building is affordable at this moment, the mod buys one copy of it.
 
-> 🔍 Auto Buy purchase loop: [`main.js` L207–L239](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L207-L239)
+> 🔍 Auto Buy purchase loop: [`main.js` L234–L268](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L234-L268)
 
 ---
 
@@ -96,5 +96,23 @@ $$\frac{N \times 0.15}{1.15^{N} - 1}$$
 where $N$ is the selected amount (the factor is exactly 1 when $N = 1$). This scaling is identical for every building, so the colors (which building is best) never change; only the numbers shrink to show how much less efficient a large one-shot batch is.
 
 Auto Buy is unaffected: it always buys one unit at a time at the best marginal ratio, which is the most efficient approach no matter which selector you have set.
+
+## Lucky Reserve
+
+When the **Lucky Reserve** toggle is on, Auto Buy keeps a reserve of $CPS \times 6000$ cookies in your bank at all times. The formula behind that number:
+
+A golden "Lucky!" cookie pays out **15% of your current bank**, capped at $CPS \times 900$ cookies (about 15 minutes of production). 15% of the bank reaches that cap exactly when:
+
+$$\text{bank} \geq CPS \times 6000$$
+
+With Lucky Reserve active, the spendable amount at each Auto Buy tick is:
+
+$$\text{spendable} = \text{cookies} - (CPS \times 6000)$$
+
+Auto Buy only spends that surplus. Buildings and upgrades that would dip the bank below the reserve are skipped until you accumulate more cookies.
+
+**Trade-off:** The reserve slows early-game purchases because your bank must stay ahead of a target that grows as your CPS grows. If you are not actively clicking golden cookies, leaving Lucky Reserve off gives faster building progression. It pays off most during late-game runs where your CPS is high and Lucky! payouts are substantial.
+
+> 🔍 Implementation: [`main.js` L274–L277](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L274-L277) (toggle flag) and [`main.js` L239](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L239) (reserve deducted from spendable budget)
 
 [← Home](Home)

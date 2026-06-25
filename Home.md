@@ -13,9 +13,12 @@ Your settings (which automations are on, your custom ratio colors) are saved ins
 - Clicks golden cookies, reindeer, wrath cookies, and the big cookie automatically.
 - Buys the most profitable building or affordable upgrade in the shop each tick.
 - Collects wrinklers once every slot is filled with a fully grown one.
+- Harvests sugar lumps as soon as they are fully ripe (gain guaranteed, never early).
 - Casts the Grimoire's "Force the Hand of Fate" spell when the magic meter is completely full.
+- Casts "Conjure Baked Goods" from the Grimoire whenever enough magic is available (shares the magic meter with Spell — enable one or the other, not both).
 - Clicks fortune news items in the ticker.
 - Trains Krumblor the dragon all the way to his final level, at the game's own pace.
+- Optionally keeps a $CPS \times 6000$ cookie reserve in your bank so golden "Lucky!" cookies always pay their maximum amount.
 - Displays a profitability score on each building card in the shop so you can see at a glance what is worth buying.
 
 Every feature can be turned on or off individually. Nothing is forced.

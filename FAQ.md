@@ -83,6 +83,18 @@ Download the latest release from the mod's GitHub Releases page and replace your
 
 ---
 
+## Should I enable both spell toggles (Spell and Conjure Baked Goods) at once?
+
+No. Both spells draw from the same Grimoire magic meter. Because Conjure Baked Goods costs less magic than Force the Hand of Fate, enabling both at once causes Conjure to fire continuously and drain the meter before it ever reaches the maximum that Spell requires. Force the Hand of Fate will never cast. Choose one based on your strategy: **Spell** for high-impact golden-cookie-style effects, **Conjure Baked Goods** for steady production boosts.
+
+---
+
+## Does the Sugar Lumps option harvest a lump before it is fully grown?
+
+No. The mod waits until the lump is fully ripe — roughly 23 hours of growth — at which point harvesting is guaranteed to yield exactly +1 lump. It never acts during the earlier random window where the result is uncertain, so you will not accidentally lose a lump by harvesting too early.
+
+---
+
 ## Is my save safe?
 
 Yes. The mod stores its settings (which automations are on, your custom colors) inside your Cookie Clicker save file. It reads game state to make decisions, but it never writes cookie counts, achievement flags, or any other game values. If you remove the mod, your save is exactly as the vanilla game left it.
