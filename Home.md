@@ -1,31 +1,28 @@
-# Cookie Clicker Companion — Wiki
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Fyrins/cookie-clicker-companion/main/docs/banner.jpg" alt="Cookie Clicker Companion" width="720">
+</p>
 
-Cookie Clicker Companion is an all-in-one automation mod for Cookie Clicker (Steam / PC). It automates repetitive tasks without touching progression values — achievements and statistics remain unaffected.
+# Cookie Clicker Companion
 
-The mod is registered under the key `"cookie clicker companion"` via `Game.registerMod(...)`. Each feature can be toggled independently from a draggable, collapsible panel. Settings are saved with the Cookie Clicker save file.
+Cookie Clicker Companion is a mod that automates the repetitive tasks in Cookie Clicker — clicking golden cookies, purchasing buildings, training your dragon — so you can focus on strategy rather than constant clicking. It never modifies your progression, never suppresses achievements (the dragon's final "Here be dragon" achievement fires normally), and leaves you fully in control of every meaningful decision.
 
----
+Your settings (which automations are on, your custom ratio colors) are saved inside your Cookie Clicker save file and restored automatically each session. No need to reconfigure after reloading the game.
 
-## Features
+## What the mod does
 
-| Feature | Description |
-|---|---|
-| **Golden Cookie** | Auto-clicks golden cookies and reindeer every 500 ms |
-| **Wrath Cookie** | Auto-clicks wrath cookies (red) every 500 ms |
-| **Big Cookie** | Clicks the main cookie element every 100 ms |
-| **Auto Buy** | Buys the building with the highest CPS/price ratio every 500 ms, and purchases non-excluded upgrades |
-| **Wrinklers** | Calls `Game.CollectWrinklers()` every 500 ms once all wrinklers have reached phase 2 |
-| **Spell** | Casts Force the Hand of Fate every 500 ms when the Grimoire's magic is fully charged |
-| **Fortune** | Clicks fortune news ticker entries every 500 ms |
-| **Dragon** | Levels up Krumblor every 500 ms when cost is met (up to level 5) |
-| **One Mind** | Flag that allows Auto Buy to purchase the "One Mind" upgrade |
+- Clicks golden cookies, reindeer, wrath cookies, and the big cookie automatically.
+- Buys the most profitable building or affordable upgrade in the shop each tick.
+- Collects wrinklers once every slot is filled with a fully grown one.
+- Casts the Grimoire's "Force the Hand of Fate" spell when the magic meter is completely full.
+- Clicks fortune news items in the ticker.
+- Trains Krumblor the dragon all the way to his final level, at the game's own pace.
+- Displays a profitability score on each building card in the shop so you can see at a glance what is worth buying.
 
----
+Every feature can be turned on or off individually. Nothing is forced.
 
-## Wiki Pages
+## Pages
 
-- [Architecture](Architecture) — mod structure, init cycle, save/load, CSS injection
-- [Auto Buy and Profitability](Auto-Buy-and-Profitability) — ratio formula, synergy calculation, upgrade exclusions
-- [Automation Features](Automation-Features) — all 9 features with intervals and conditions
-- [Localization](Localization) — language detection, file loading, supported languages
-- [Interface](Interface) — panel structure, drag, collapse, toggles, color pickers
+- [Automation Features](Automation-Features) — every automation explained in plain language
+- [Auto Buy and Profitability](Auto-Buy-and-Profitability) — how the mod decides what to buy, including the math
+- [Interface](Interface) — guide to the Companion panel
+- [Localization](Localization) — supported languages and how to contribute a translation

@@ -1,179 +1,132 @@
 # Automation Features
 
-All interval-based features use `makeToggle(intervalFn, delay, onKey, offKey)`, which internally calls `setInterval(intervalFn, delay)` when activated and `clearInterval` when deactivated. The `onemind` feature uses `makeBoolToggle` instead (no interval — it is a flag, not a timed action).
-
-| Feature | Config key | Interval | Factory |
-|---|---|---|---|
-| Golden Cookie | `autoClickGoldenCookie` | 500 ms | `makeToggle` |
-| Wrath Cookie | `autoClickWrathCookie` | 500 ms | `makeToggle` |
-| Big Cookie | `autoClickBigCookie` | 100 ms | `makeToggle` |
-| Auto Buy | `autoBuy` | 500 ms | `makeToggle` |
-| Wrinklers | `autoCollectWrinklers` | 500 ms | `makeToggle` |
-| Spell | `autoCastSpell` | 500 ms | `makeToggle` |
-| Fortune | `autoFortuneNews` | 500 ms | `makeToggle` |
-| Dragon | `autoDragon` | 500 ms | `makeToggle` |
-| One Mind | `oneMind` | — (flag) | `makeBoolToggle` |
+Each automation in Cookie Clicker Companion can be turned on or off independently from the [Companion panel](Interface). Below is a plain-language description of what each one does, when it triggers, and any caveats worth knowing.
 
 ---
 
 ## Golden Cookie
 
-**Interval:** 500 ms
+**What it does:** Clicks golden cookies and reindeer shimmers the moment they appear on screen.
 
-**Action:**
+**How often:** The mod checks roughly **twice per second**. If a golden cookie or seasonal reindeer is present, it is clicked immediately on that check.
 
-```js
-Game.shimmers.forEach(function(s) {
-    if ((s.type === 'golden' && s.wrath === 0) || s.type === 'reindeer') s.pop();
-});
-```
+**Note:** This feature does not click wrath cookies (the red ones during the Grandmapocalypse). That is a separate toggle.
 
-Pops every active shimmer that is either a non-wrath golden cookie (`s.wrath === 0`) or a reindeer. Wrath cookies (`s.wrath === 1`) are not popped by this toggle.
+> 🔍 Implementation: [`main.js` L150–L157](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L150-L157)
 
 ---
 
 ## Wrath Cookie
 
-**Interval:** 500 ms
+**What it does:** Clicks wrath cookies — the red shimmers that appear during the Grandmapocalypse.
 
-**Action:**
+**How often:** Checks roughly **twice per second**, same as Golden Cookie. The two features are independent and can run simultaneously without conflict.
 
-```js
-Game.shimmers.forEach(function(s) {
-    if (s.type === 'golden' && s.wrath === 1) s.pop();
-});
-```
+**Warning:** Wrath cookies can trigger negative effects (Clot, Ruin Cookies, Elder Frenzy with penalties, etc.). Enable this toggle only if you are comfortable with those outcomes.
 
-Pops only shimmers of type `golden` with `wrath === 1`. This toggle is independent of Golden Cookie. Both can be active simultaneously without conflict since they operate on disjoint sets of shimmers.
-
-**Note:** wrath cookies appear during the Grandmapocalypse. The README flags this as a caution.
+> 🔍 Implementation: [`main.js` L158–L165](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L158-L165)
 
 ---
 
 ## Big Cookie
 
-**Interval:** 100 ms
+**What it does:** Clicks the large cookie in the center of the screen continuously.
 
-**Action:**
+**How often:** Roughly **ten times per second** — one click every 100 ms. This is the fastest interval the mod uses. The mod also resets the game's internal autoclicker detection flag after each click, so your achievements remain intact.
 
-```js
-cookieEl.dispatchEvent(clickEvent);
-Game.autoclickerDetected = 0;
-```
-
-`cookieEl` is `l('bigCookie')`, cached once at init. The click event is a `MouseEvent` with `{ detail: 1 }`. After each dispatch, `Game.autoclickerDetected` is reset to `0` to suppress the game's own anti-autoclicker flag.
-
-This is the fastest interval in the mod (100 ms vs 500 ms for all others).
+> 🔍 Implementation: [`main.js` L166–L172](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L166-L172)
 
 ---
 
 ## Auto Buy
 
-**Interval:** 500 ms
+**What it does:** Buys the most profitable building available, and purchases any affordable upgrade in the store (with a few important exceptions).
 
-For the full description of the buying logic, ratio formula, excluded upgrades, and the One Mind special case, see [Auto Buy and Profitability](Auto-Buy-and-Profitability).
+**How often:** Checks roughly **twice per second**.
 
-Summary of what happens each tick:
-1. Finds the building with the highest `calculateRatio` value.
-2. Buys all affordable, non-excluded upgrades in `Game.UpgradesInStore`.
-3. Buys one unit of the most profitable building if affordable.
+For a full explanation of how "most profitable" is calculated, which upgrades are skipped, and what the ratio scores mean, see [Auto Buy and Profitability](Auto-Buy-and-Profitability).
+
+> 🔍 Implementation: [`main.js` L207–L239](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L207-L239)
 
 ---
 
 ## Wrinklers
 
-**Interval:** 500 ms
+**What it does:** Pops (collects) all wrinklers at once, recovering the multiplied cookies they have been storing.
 
-**Action:**
+**How often:** Checks roughly **twice per second** — but it only pops when every wrinkler slot is occupied by a fully grown wrinkler. Wrinklers are never collected prematurely.
 
-```js
-for (var i = 0; i < Game.getWrinklersMax(); i++) {
-    if (Game.wrinklers[i].phase !== 2) return;
-}
-Game.CollectWrinklers();
-```
+**Why wait for all slots to be full?** Wrinklers multiply the cookies they absorb while feeding, so letting them all reach maturity before collecting maximizes your total return.
 
-Checks every wrinkler slot up to `Game.getWrinklersMax()`. If any wrinkler has a phase other than `2`, the function returns immediately without collecting. Only when all wrinklers are at phase 2 does it call `Game.CollectWrinklers()`.
-
-Phase 2 is the fully-attached, mature stage of a wrinkler. This guard ensures wrinklers are only popped once they have all finished feasting.
+> 🔍 Implementation: [`main.js` L173–L181](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L173-L181)
 
 ---
 
-## Spell
+## Spell (Force the Hand of Fate)
 
-**Interval:** 500 ms
+**What it does:** Casts the Grimoire spell "Force the Hand of Fate" automatically when the magic meter is completely full.
 
-**Action:**
+**How often:** Checks roughly **twice per second**.
 
-```js
-var mg = Game.ObjectsById[7].minigame;
-if (mg && mg.magic === mg.magicM) mg.castSpell(mg.spellsById[1]);
-```
+**Requirements:**
+- You must have unlocked the Wizard Towers' minigame (the Grimoire).
+- The spell is cast only when the magic meter is at its absolute maximum. It is never triggered on a partially charged meter, so you will not waste magic.
 
-`Game.ObjectsById[7]` is the Wizard Tower. `mg` is its minigame (the Grimoire). The spell cast is `mg.spellsById[1]`, which is Force the Hand of Fate.
-
-The guard `mg.magic === mg.magicM` ensures the spell is only cast when the magic meter is at its maximum value. If the Grimoire minigame is not loaded (`mg` is falsy), nothing happens.
+> 🔍 Implementation: [`main.js` L182–L189](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L182-L189)
 
 ---
 
 ## Fortune
 
-**Interval:** 500 ms
+**What it does:** Clicks fortune news items in the ticker at the bottom of the screen whenever one appears.
 
-**Action:**
+**How often:** Checks roughly **twice per second**. When the ticker is showing a fortune (a special rare news item marked with a golden symbol), it is clicked immediately. No action is taken for ordinary news items.
 
-```js
-if (Game.TickerEffect && Game.TickerEffect.type === 'fortune') Game.tickerL.dispatchEvent(clickEvent);
-```
+Fortune news items can grant cookies, upgrades, or other bonuses. They appear infrequently, making them easy to miss during long sessions.
 
-Checks whether the current news ticker effect is of type `'fortune'`. If so, dispatches a click on `Game.tickerL` (the news ticker element). No action is taken when the ticker is showing any other content.
+> 🔍 Implementation: [`main.js` L190–L195](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L190-L195)
 
 ---
 
 ## Dragon
 
-**Interval:** 500 ms
+**What it does:** Trains Krumblor, your dragon, by upgrading him one level at a time until he reaches his final level (level 27).
 
-**Action:**
+**How often:** Checks roughly **twice per second**. Each check attempts one upgrade. If the next level is unaffordable at that moment, the check does nothing and tries again later.
 
-```js
-if (Game.dragonLevel < 5) {
-    if (Game.dragonLevels[Game.dragonLevel].cost()) {
-        PlaySound('snd/shimmerClick.mp3');
-        Game.dragonLevels[Game.dragonLevel].buy();
-        Game.dragonLevel = (Game.dragonLevel + 1) % Game.dragonLevels.length;
-        if (Game.dragonLevel >= Game.dragonLevels.length - 1) Game.Win('Here be dragon');
-        Game.recalculateGains = 1;
-        Game.upgradesToRebuild = 1;
-    }
-} else {
-    Game.dragonAura = 1;
-}
-```
+**Key points:**
+- The mod uses the game's own upgrade routine. Sounds play normally, and the "Here be dragon" achievement fires at level 27 exactly as it would if you had clicked the upgrade button yourself.
+- The mod is a no-op once Krumblor is fully trained — there is no risk of it doing anything unexpected after that.
+- **Your chosen dragon aura is never touched.** The mod only advances Krumblor's level; it does not change auras.
 
-**When `Game.dragonLevel < 5`:** checks whether the cost function of the current level returns a truthy value (meaning the cost is met). If so:
-- Plays `snd/shimmerClick.mp3`.
-- Calls `.buy()` on the current dragon level.
-- Increments `Game.dragonLevel` modulo the total number of levels.
-- If the resulting level is at or above the last index, triggers the `'Here be dragon'` achievement.
-- Sets `Game.recalculateGains = 1` and `Game.upgradesToRebuild = 1` to force game state refresh.
-
-**When `Game.dragonLevel >= 5`:** sets `Game.dragonAura = 1`. This branch does not attempt to buy further levels.
+> 🔍 Implementation: [`main.js` L196–L206](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L196-L206)
 
 ---
 
 ## One Mind
 
-**Factory:** `makeBoolToggle` (no interval)
+**What it does:** This is a permission toggle, not an automation of its own. When enabled, it allows Auto Buy to also purchase the "One mind" upgrade — the upgrade that starts the Grandmapocalypse.
 
-One Mind is not a timed action — it is a boolean flag. When active, the Auto Buy loop will purchase the "One Mind" upgrade if it appears in the store:
+**Default:** Off. Unless you turn this on, Auto Buy will never trigger the Grandmapocalypse, no matter how many cookies you have.
 
-```js
-if (upg.name === 'One mind' && TOGGLES.onemind.t.isActive()) {
-    upg.buy(); l('promptOption0').dispatchEvent(clickEvent);
-}
-```
+**How it works:** The "One mind" upgrade comes with an in-game confirmation dialog. If this toggle is active and the upgrade appears in the store, Auto Buy purchases it and automatically confirms the dialog on your behalf.
 
-The confirmation dialog (`promptOption0`) is automatically dismissed when the upgrade is bought. When the toggle is inactive, "One mind" is silently skipped by Auto Buy (it does not appear in the hardcoded exclusion list, but the `if` condition prevents the `else { upg.buy(); }` branch from running).
+> 🔍 Implementation: [`main.js` L240–L243](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L240-L243)
+
+---
+
+## Summary table
+
+| Feature | Checks | Trigger condition |
+|---|---|---|
+| Golden Cookie | ~2×/sec | Golden cookie or reindeer on screen |
+| Wrath Cookie | ~2×/sec | Wrath cookie on screen |
+| Big Cookie | ~10×/sec | Always |
+| Auto Buy | ~2×/sec | Always (see profitability page) |
+| Wrinklers | ~2×/sec | All wrinkler slots fully grown |
+| Spell | ~2×/sec | Grimoire magic meter at maximum |
+| Fortune | ~2×/sec | Fortune news item in ticker |
+| Dragon | ~2×/sec | Next dragon level is affordable |
+| One Mind | Permission flag | Allows Auto Buy to buy "One mind" |
 
 [← Home](Home)
