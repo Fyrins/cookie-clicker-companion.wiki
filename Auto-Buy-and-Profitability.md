@@ -22,7 +22,7 @@ The result is a normalized score. You can read it as "extra cookies per second g
 
 **Special case:** If you do not yet own any copy of a building (you have never bought it), the production per unit cannot be measured from actual output, so the mod uses the building's base cookie-per-second value provided by the game instead.
 
-> 🔍 Ratio formula and synergy calculation: [`main.js` L480–L520](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L480-L520)
+> 🔍 Ratio formula and synergy calculation: [`main.js` L520–L560](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L520-L560)
 
 ---
 
@@ -69,7 +69,7 @@ Each check (roughly twice per second), the mod runs three steps in order:
 
 **Step 3 — Buy the best building.** If the highest-ratio building is affordable at this moment, the mod buys one copy of it.
 
-> 🔍 Auto Buy purchase loop: [`main.js` L234–L268](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L234-L268)
+> 🔍 Auto Buy purchase loop: [`main.js` L246–L281](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L246-L281)
 
 ---
 
@@ -113,6 +113,6 @@ Auto Buy only spends that surplus. Buildings and upgrades that would dip the ban
 
 **Trade-off:** The reserve slows early-game purchases because your bank must stay ahead of a target that grows as your CPS grows. If you are not actively clicking golden cookies, leaving Lucky Reserve off gives faster building progression. It pays off most during late-game runs where your CPS is high and Lucky! payouts are substantial.
 
-> 🔍 Implementation: [`main.js` L274–L277](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L274-L277) (toggle flag) and [`main.js` L239](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L239) (reserve deducted from spendable budget)
+> 🔍 Implementation: [`main.js` L286–L289](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L286-L289) (toggle flag) and [`main.js` L251](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L251) (reserve deducted from spendable budget)
 
 [← Home](Home)

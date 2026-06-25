@@ -4,7 +4,7 @@
 
 When the mod loads, a small panel labeled **🍪 Companion** appears in the lower-left corner of the game screen. It stays on top of the game UI at all times.
 
-> 🔍 Panel construction: [`main.js` L300–L390](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L300-L390) · Panel styles: [`main.js` L25–L53](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L25-L53)
+> 🔍 Panel construction: [`main.js` L350–L444](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L350-L444) · Panel styles: [`main.js` L25–L53](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L25-L53)
 
 ---
 
@@ -27,13 +27,18 @@ This is useful when the panel overlaps something you need to see, like a golden 
 
 ## Sections
 
-The panel body is organized into three sections:
+The panel body is organized into four sections:
 
 | Section | Options |
 |---|---|
 | **Clicks** | Golden Cookie, Wrath Cookie, Big Cookie |
-| **Automation** | Auto Buy, Wrinklers, Spell, Fortune, Dragon |
-| **Other** | One Mind |
+| **Automation** | Auto Buy, Wrinklers, Sugar Lumps, Fortune, Dragon, Dragon Sacrifice |
+| **Spells** | Spell, Conjure Baked Goods |
+| **Other** | One Mind, Lucky Reserve |
+
+Options appear progressively as you unlock the corresponding game systems. Golden Cookie, Big Cookie, Auto Buy, and Lucky Reserve are always visible. The others are hidden until their system is available — for example, the Dragon and Dragon Sacrifice rows only appear after you obtain the "A crumbly egg" upgrade, and the Spells section appears only once the Wizard Tower minigame is active. When every row in a section is hidden (for example, Spells before you have a Grimoire), the section header is hidden as well. Each row reveals itself automatically the moment the unlock condition is met, so there is nothing to refresh manually.
+
+> 🔍 Progressive visibility logic: [`main.js` L487–L503](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L487-L503) · Feature definitions: [`main.js` L55–L69](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L55-L69)
 
 ---
 

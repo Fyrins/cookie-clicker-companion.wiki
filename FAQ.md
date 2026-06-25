@@ -43,11 +43,29 @@ To add a translation, see the [Localization](Localization) page.
 
 ---
 
+## Why don't I see all the toggles?
+
+Some options only appear when the corresponding game system has been unlocked. For example, the Wrath Cookie and Wrinklers rows are hidden until the Grandmapocalypse is at least stirring, the Spells section is invisible until you have an active Wizard Tower minigame (one Wizard Tower purchased with a sugar lump spent on it), and the Dragon and Dragon Sacrifice rows require the "A crumbly egg" upgrade. The Sugar Lumps row appears once you have earned one billion cookies lifetime. The Fortune row appears once you have bought the "Fortune cookies" upgrade.
+
+Golden Cookie, Big Cookie, Auto Buy, and Lucky Reserve are always visible regardless of progress.
+
+The panel rechecks unlock conditions continuously, so each row appears automatically the moment its requirement is met — you do not need to reload the game.
+
+---
+
 ## Why didn't Auto Buy purchase a certain upgrade?
 
 Auto Buy intentionally skips upgrades that trigger irreversible game-state changes tied to the Grandmapocalypse — things like "Communal Brainsweep", "Elder Pact", and similar upgrades that permanently lock you into an end-of-game path.
 
 The one exception is **"One Mind"** (the upgrade that starts the Grandmapocalypse). Auto Buy will purchase it only if you have turned on the dedicated **One Mind** toggle in the Companion panel. That toggle is off by default.
+
+---
+
+## Is it safe to enable Dragon Sacrifice?
+
+Dragon Sacrifice is safe in the sense that it is a deliberate opt-in and causes no data corruption. What it does is allow the mod to pay for Krumblor's higher levels (5 to 26) by sacrificing 100 buildings per level — exactly what the game does when you click the upgrade button yourself, just automated.
+
+The main thing to be aware of: if Auto Buy is also running, the sacrificed buildings will be purchased back almost immediately, so the net effect is a one-time spike in spending equivalent to the cost of 100 buildings at the time of the sacrifice. In the late game, where individual buildings can cost trillions of cookies, enabling both Dragon Sacrifice and Auto Buy means accepting that cost repeatedly for each remaining dragon level. That is a deliberate strategic choice, not a bug — but make sure your cookie reserves are healthy before turning both on together.
 
 ---
 

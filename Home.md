@@ -21,7 +21,7 @@ Your settings (which automations are on, your custom ratio colors) are saved ins
 - Optionally keeps a $CPS \times 6000$ cookie reserve in your bank so golden "Lucky!" cookies always pay their maximum amount.
 - Displays a profitability score on each building card in the shop so you can see at a glance what is worth buying.
 
-Every feature can be turned on or off individually. Nothing is forced.
+Every feature can be turned on or off individually. Nothing is forced. Options that depend on a game system you have not yet reached (such as Spells before you have a Wizard Tower, or Dragon before you have the right upgrade) are hidden from the panel and appear automatically once the requirement is met.
 
 ## Pages
 
