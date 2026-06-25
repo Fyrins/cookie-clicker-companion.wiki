@@ -4,7 +4,7 @@
 
 When the mod loads, a small panel labeled **🍪 Companion** appears in the lower-left corner of the game screen. It stays on top of the game UI at all times.
 
-> 🔍 Panel construction: [`main.js` L350–L444](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L350-L444) · Panel styles: [`main.js` L25–L53](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L25-L53)
+> 🔍 Panel construction: [`main.js` L365–L449](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L365-L449) · Panel styles: [`main.js` L25–L53](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L25-L53)
 
 ---
 
@@ -32,13 +32,13 @@ The panel body is organized into four sections:
 | Section | Options |
 |---|---|
 | **Clicks** | Golden Cookie, Wrath Cookie, Big Cookie |
-| **Automation** | Auto Buy, Wrinklers, Sugar Lumps, Fortune, Dragon, Dragon Sacrifice |
+| **Automation** | Auto Buy Buildings, Auto Buy Upgrades, Wrinklers, Sugar Lumps, Fortune, Dragon, Dragon Sacrifice |
 | **Spells** | Spell, Conjure Baked Goods |
 | **Other** | One Mind, Lucky Reserve |
 
-Options appear progressively as you unlock the corresponding game systems. Golden Cookie, Big Cookie, Auto Buy, and Lucky Reserve are always visible. The others are hidden until their system is available — for example, the Dragon and Dragon Sacrifice rows only appear after you obtain the "A crumbly egg" upgrade, and the Spells section appears only once the Wizard Tower minigame is active. When every row in a section is hidden (for example, Spells before you have a Grimoire), the section header is hidden as well. Each row reveals itself automatically the moment the unlock condition is met, so there is nothing to refresh manually.
+Options appear progressively as you unlock the corresponding game systems. Golden Cookie, Big Cookie, Auto Buy Buildings, Auto Buy Upgrades, and Lucky Reserve are always visible. The others are hidden until their system is available — for example, the Dragon and Dragon Sacrifice rows only appear after you obtain the "A crumbly egg" upgrade, and the Spells section appears only once the Wizard Tower minigame is active. When every row in a section is hidden (for example, Spells before you have a Grimoire), the section header is hidden as well. Each row reveals itself automatically the moment the unlock condition is met, so there is nothing to refresh manually.
 
-> 🔍 Progressive visibility logic: [`main.js` L487–L503](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L487-L503) · Feature definitions: [`main.js` L55–L69](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L55-L69)
+> 🔍 Progressive visibility logic: [`main.js` L492–L508](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L492-L508) · Feature definitions: [`main.js` L55–L70](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L55-L70)
 
 ---
 
@@ -52,14 +52,7 @@ Click anywhere on an option's row to toggle it. The row lights up (amber text, g
 
 Hover over any option row to see a short description of what that automation does. The tooltip appears to the right of the panel and disappears when you move the cursor away. Tooltips are translated with the rest of the interface.
 
----
-
-## Enable All / Disable All
-
-Two buttons at the bottom of the panel let you switch every option at once:
-
-- **+ Enable all** — turns on every feature simultaneously.
-- **- Disable all** — turns everything off at once.
+The **Lucky Reserve** tooltip also shows the exact number of cookies currently being held in reserve (your current CPS multiplied by 6000), updated live while you hover — so you can see at a glance how the reserve tracks your production.
 
 ---
 

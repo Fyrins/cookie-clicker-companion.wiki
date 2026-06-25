@@ -9,7 +9,7 @@ The mod never injects cookies, never edits your save values, and never touches y
 However, the mod does play on your behalf, which has real consequences for achievements:
 
 - **Some achievements become trivially easy.** Steam achievements that normally require hours of clicking can unlock with far less effort. Many players consider this unsporting, and it makes leaderboard comparisons meaningless.
-- **Some achievements become impossible** while certain features are active. "Neverclick" and "True Neverclick" require never clicking the big cookie during a run — impossible if Big Cookie auto-click is on. "Hardcore" requires never buying upgrades — impossible if Auto Buy is on.
+- **Some achievements become impossible** while certain features are active. "Neverclick" and "True Neverclick" require never clicking the big cookie during a run — impossible if Big Cookie auto-click is on. "Hardcore" requires never buying upgrades — impossible if Auto Buy Upgrades is on.
 - **"Uncanny clicker"** (click the big cookie very fast) is never earned or lost by the mod: it resets the click-speed counter on each auto-click, so that achievement stays in its current state.
 - **The shadow achievement "Third-party"** (use a mod) is granted by the web version of the game only, never on Steam.
 
@@ -47,17 +47,27 @@ To add a translation, see the [Localization](Localization) page.
 
 Some options only appear when the corresponding game system has been unlocked. For example, the Wrath Cookie and Wrinklers rows are hidden until the Grandmapocalypse is at least stirring, the Spells section is invisible until you have an active Wizard Tower minigame (one Wizard Tower purchased with a sugar lump spent on it), and the Dragon and Dragon Sacrifice rows require the "A crumbly egg" upgrade. The Sugar Lumps row appears once you have earned one billion cookies lifetime. The Fortune row appears once you have bought the "Fortune cookies" upgrade.
 
-Golden Cookie, Big Cookie, Auto Buy, and Lucky Reserve are always visible regardless of progress.
+Golden Cookie, Big Cookie, Auto Buy Buildings, Auto Buy Upgrades, and Lucky Reserve are always visible regardless of progress.
 
 The panel rechecks unlock conditions continuously, so each row appears automatically the moment its requirement is met — you do not need to reload the game.
 
 ---
 
+## Auto Buy isn't buying any buildings — why?
+
+If Auto Buy Upgrades is also active, Auto Buy Buildings pauses whenever at least one eligible upgrade is still available in the store. The mod saves toward that upgrade rather than spending on a building, even if the upgrade is currently too expensive. This is the intended behavior: upgrades take strict priority over buildings when both toggles are on.
+
+Once every eligible upgrade in the store has been purchased, building purchases resume automatically.
+
+If you would prefer buildings to keep buying without waiting for upgrades, turn off Auto Buy Upgrades. Building purchases then proceed without any upgrade gate.
+
+---
+
 ## Why didn't Auto Buy purchase a certain upgrade?
 
-Auto Buy intentionally skips upgrades that trigger irreversible game-state changes tied to the Grandmapocalypse — things like "Communal Brainsweep", "Elder Pact", and similar upgrades that permanently lock you into an end-of-game path.
+Auto Buy Upgrades intentionally skips upgrades that trigger irreversible game-state changes tied to the Grandmapocalypse — things like "Communal Brainsweep", "Elder Pact", and similar upgrades that permanently lock you into an end-of-game path.
 
-The one exception is **"One Mind"** (the upgrade that starts the Grandmapocalypse). Auto Buy will purchase it only if you have turned on the dedicated **One Mind** toggle in the Companion panel. That toggle is off by default.
+The one exception is **"One Mind"** (the upgrade that starts the Grandmapocalypse). Auto Buy Upgrades will purchase it only if you have turned on the dedicated **One Mind** toggle in the Companion panel. That toggle is off by default.
 
 ---
 
@@ -65,13 +75,13 @@ The one exception is **"One Mind"** (the upgrade that starts the Grandmapocalyps
 
 Dragon Sacrifice is safe in the sense that it is a deliberate opt-in and causes no data corruption. What it does is allow the mod to pay for Krumblor's higher levels (5 to 26) by sacrificing 100 buildings per level — exactly what the game does when you click the upgrade button yourself, just automated.
 
-The main thing to be aware of: if Auto Buy is also running, the sacrificed buildings will be purchased back almost immediately, so the net effect is a one-time spike in spending equivalent to the cost of 100 buildings at the time of the sacrifice. In the late game, where individual buildings can cost trillions of cookies, enabling both Dragon Sacrifice and Auto Buy means accepting that cost repeatedly for each remaining dragon level. That is a deliberate strategic choice, not a bug — but make sure your cookie reserves are healthy before turning both on together.
+The main thing to be aware of: if Auto Buy Buildings is also running, the sacrificed buildings will be purchased back almost immediately, so the net effect is a one-time spike in spending equivalent to the cost of 100 buildings at the time of the sacrifice. In the late game, where individual buildings can cost trillions of cookies, enabling both Dragon Sacrifice and Auto Buy Buildings means accepting that cost repeatedly for each remaining dragon level. That is a deliberate strategic choice, not a bug — but make sure your cookie reserves are healthy before turning both on together.
 
 ---
 
 ## Does Auto Buy ascend or buy heavenly upgrades for me?
 
-No. Auto Buy operates only within your current run. It buys buildings and store upgrades from the regular shop. It does not ascend, does not spend prestige points, and does not purchase heavenly upgrades on the ascension screen.
+No. Auto Buy Buildings and Auto Buy Upgrades operate only within your current run. They buy buildings and store upgrades from the regular shop. They do not ascend, do not spend prestige points, and do not purchase heavenly upgrades on the ascension screen.
 
 ---
 

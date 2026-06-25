@@ -22,7 +22,7 @@ The result is a normalized score. You can read it as "extra cookies per second g
 
 **Special case:** If you do not yet own any copy of a building (you have never bought it), the production per unit cannot be measured from actual output, so the mod uses the building's base cookie-per-second value provided by the game instead.
 
-> 🔍 Ratio formula and synergy calculation: [`main.js` L520–L560](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L520-L560)
+> 🔍 Ratio formula and synergy calculation: [`main.js` L520–L565](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L520-L565)
 
 ---
 
@@ -50,11 +50,17 @@ Many building pairs have synergy upgrades (for example, a synergy linking Farms 
 
 ## What gets bought each tick
 
-Each check (roughly twice per second), the mod runs three steps in order:
+Auto Buy is split into two independent toggles: **Auto Buy Buildings** and **Auto Buy Upgrades**. Each runs its own check roughly twice per second, and they can be enabled separately or together.
 
-**Step 1 — Find the best building.** The mod calculates the ratio for every building and identifies the one with the highest score.
+**Auto Buy Upgrades** scans the store and purchases every affordable upgrade that is not on the skip list below.
 
-**Step 2 — Buy eligible upgrades.** The mod purchases every affordable upgrade currently in the store, with these exceptions:
+**Auto Buy Buildings** calculates the profitability ratio for every building and buys one copy of the highest-scoring one — subject to the priority rule below.
+
+**Strict upgrade priority:** When both toggles are active at the same time, Auto Buy Buildings will not spend on a building while any eligible upgrade is still in the store, even if that upgrade is currently unaffordable. The mod saves toward the upgrade rather than buying a building. Once the last eligible upgrade has been purchased, building purchases resume automatically.
+
+This is a deliberate trade-off: if a very expensive upgrade sits in the store for a long time, buildings are on hold until it is bought. If you prefer buildings to keep buying in the meantime, turn off Auto Buy Upgrades — building purchases then proceed without any upgrade gate.
+
+The following upgrades are always skipped by Auto Buy Upgrades:
 
 | Skipped upgrade | Reason |
 |---|---|
@@ -67,9 +73,7 @@ Each check (roughly twice per second), the mod runs three steps in order:
 | Toggle-type upgrades | Game switches, not production upgrades |
 | Any upgrade more expensive than your current cookie balance | Unaffordable |
 
-**Step 3 — Buy the best building.** If the highest-ratio building is affordable at this moment, the mod buys one copy of it.
-
-> 🔍 Auto Buy purchase loop: [`main.js` L246–L281](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L246-L281)
+> 🔍 Upgrade eligibility: [`main.js` L159–L166](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L159-L166) · Auto Buy Upgrades loop: [`main.js` L263–L277](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L263-L277) · Auto Buy Buildings loop: [`main.js` L278–L297](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L278-L297)
 
 ---
 
@@ -95,7 +99,7 @@ $$\frac{N \times 0.15}{1.15^{N} - 1}$$
 
 where $N$ is the selected amount (the factor is exactly 1 when $N = 1$). This scaling is identical for every building, so the colors (which building is best) never change; only the numbers shrink to show how much less efficient a large one-shot batch is.
 
-Auto Buy is unaffected: it always buys one unit at a time at the best marginal ratio, which is the most efficient approach no matter which selector you have set.
+Auto Buy Buildings is unaffected: it always buys one unit at a time at the best marginal ratio, which is the most efficient approach no matter which selector you have set.
 
 ## Lucky Reserve
 
@@ -105,7 +109,7 @@ A golden "Lucky!" cookie pays out **15% of your current bank**, capped at $CPS \
 
 $$\text{bank} \geq CPS \times 6000$$
 
-With Lucky Reserve active, the spendable amount at each Auto Buy tick is:
+With Lucky Reserve active, the spendable amount at each Auto Buy Buildings and Auto Buy Upgrades tick is:
 
 $$\text{spendable} = \text{cookies} - (CPS \times 6000)$$
 
@@ -113,6 +117,6 @@ Auto Buy only spends that surplus. Buildings and upgrades that would dip the ban
 
 **Trade-off:** The reserve slows early-game purchases because your bank must stay ahead of a target that grows as your CPS grows. If you are not actively clicking golden cookies, leaving Lucky Reserve off gives faster building progression. It pays off most during late-game runs where your CPS is high and Lucky! payouts are substantial.
 
-> 🔍 Implementation: [`main.js` L286–L289](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L286-L289) (toggle flag) and [`main.js` L251](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L251) (reserve deducted from spendable budget)
+> 🔍 Implementation: [`main.js` L303–L306](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L303-L306) (toggle flag) · reserve deducted in Auto Buy Upgrades at [`main.js` L267](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L267) and in Auto Buy Buildings at [`main.js` L281](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L281)
 
 [← Home](Home)
