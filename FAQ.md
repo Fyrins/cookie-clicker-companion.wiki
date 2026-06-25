@@ -71,6 +71,12 @@ Yes. The Companion panel includes three color pickers — one for the worst rati
 
 ---
 
+## Why do the ratio numbers change when I switch between 1, 10 and 100?
+
+The ratio follows the store's bulk selector so it matches the price the game shows. With **1** you see the ratio for a single unit; with **10** or **100** you see the ratio for the whole batch, which is lower because each extra unit costs more than the last. The colors stay the same (the best building is still the best either way), only the numbers shrink. This is display only: Auto Buy always buys one unit at a time at the best ratio, which is the most efficient way to spend your cookies.
+
+---
+
 ## How do I update the mod?
 
 Download the latest release from the mod's GitHub Releases page and replace your existing mod folder with the new one. Your in-game settings are saved inside your Cookie Clicker save file, so they are not lost when you update the mod files.

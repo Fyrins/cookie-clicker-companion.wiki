@@ -87,4 +87,14 @@ All three colors are customizable from the Companion panel. See [Interface](Inte
 
 Ratios update every game tick and after every store refresh, so the colors always reflect your current situation.
 
+## Bulk purchases (the 1 / 10 / 100 selector)
+
+The score on each card follows the store's bulk selector. With **1** selected it is the ratio of a single unit. With **10** or **100** it is the ratio of the whole batch, because each extra unit costs 15% more than the last, so a big batch is less efficient per cookie spent. The batch ratio is the single-unit ratio multiplied by
+
+$$\frac{N \times 0.15}{1.15^{N} - 1}$$
+
+where $N$ is the selected amount (the factor is exactly 1 when $N = 1$). This scaling is identical for every building, so the colors (which building is best) never change; only the numbers shrink to show how much less efficient a large one-shot batch is.
+
+Auto Buy is unaffected: it always buys one unit at a time at the best marginal ratio, which is the most efficient approach no matter which selector you have set.
+
 [← Home](Home)
