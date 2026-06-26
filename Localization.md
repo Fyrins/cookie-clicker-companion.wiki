@@ -27,7 +27,7 @@ The mod reads the language currently set in your copy of Cookie Clicker and load
 
 If the game is set to a regional variant (for example, a regional dialect or locale), the mod first tries the full regional code, then falls back to the two-letter base code (for example, it tries "pt-br" first, then "pt"). If no match is found at all, the mod falls back to English. As a last resort, a minimal built-in English string set is used so the panel always displays something readable.
 
-> 🔍 Language loading logic: [`main.js` L71–L87](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L71-L87)
+> 🔍 Language loading logic: [`main.js` L73–L90](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L73-L90)
 
 ---
 

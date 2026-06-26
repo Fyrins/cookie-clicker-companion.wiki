@@ -6,7 +6,7 @@ This page explains how the mod decides what to buy each time the Auto Buy automa
 
 ## The core idea: a profitability ratio
 
-Every building in the shop produces cookies per second. The mod assigns each building a **profitability ratio**: how much additional cookie production you gain per cookie you spend. A higher ratio means better value for your current investment.
+Every building in the shop produces cookies per second. The mod gives each building a **profitability ratio**: how much extra cookie production you gain for every cookie you spend. A higher ratio means better value for your current investment.
 
 The base formula is:
 
@@ -16,13 +16,53 @@ Where:
 
 - **Production per unit** — the average cookie-per-second contribution of a single copy of that building, measured from its actual in-game production (which already accounts for standard upgrade bonuses).
 - **Global multiplier** — your current global CPS multiplier, including prestige bonuses, dragon auras, milk bonuses, and everything else that scales your production globally.
-- **Current price** — the price you would pay right now for one more copy of that building. This rises each time you buy one, which is why it changes throughout a run.
+- **Current price** — the price you would pay right now for one more copy of that building. It rises each time you buy one, which is why it changes throughout a run.
 
-The result is a normalized score. You can read it as "extra cookies per second gained for every 100 cookies spent."
+The result is a normalized score. Read it as "extra cookies per second gained for every 100 cookies spent."
 
-**Special case:** If you do not yet own any copy of a building (you have never bought it), the production per unit cannot be measured from actual output, so the mod uses the building's base cookie-per-second value provided by the game instead.
+**Special case:** If you do not own any copy of a building yet (you have never bought it), its production per unit cannot be measured from actual output, so the mod uses the building's base cookie-per-second value provided by the game instead.
 
-> 🔍 Ratio formula and synergy calculation: [`main.js` L520–L565](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L520-L565)
+> 🔍 Ratio formula and synergy calculation: [`main.js` L539–L583](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L539-L583)
+
+---
+
+## Looking ahead to the next milestone
+
+The base ratio only looks at the very next copy you would buy. That makes it short-sighted, because it never sees the big jump that happens when a building's count crosses a **tier milestone**.
+
+In Cookie Clicker, reaching a certain number of copies of a building unlocks a tier upgrade that **doubles** that building's output. These milestones are fixed:
+
+| Copies owned | Tier unlocked | Effect |
+|---|---|---|
+| 1 | Tier 1 | ×2 production |
+| 5 | Tier 2 | ×2 production |
+| 25 | Tier 3 | ×2 production |
+| 50 | Tier 4 | ×2 production |
+| 100 | Tier 5 | ×2 production |
+| 150 | Tier 6 | ×2 production |
+| 200 | Tier 7 | ×2 production |
+| 250 | Tier 8 | ×2 production |
+| 300 | Tier 9 | ×2 production |
+| 350 | Tier 10 | ×2 production |
+| 400 | Tier 11 | ×2 production |
+| 450 | Tier 12 | ×2 production |
+| 500 | Tier 13 | ×2 production |
+| 550 | Tier 14 | ×2 production |
+| 600 | Tier 15 | ×2 production |
+
+Note that there is **no milestone at 10**: after 5 copies, the next one is at 25.
+
+A building sitting just below a milestone looks mediocre to the base ratio, yet pushing it over the line unlocks a ×2 that the plain score never accounts for. So the mod also computes a **milestone ratio**: the value of buying every missing copy up to the next milestone and then buying the ×2 upgrade, treated as one package.
+
+$$\text{milestone ratio} = \frac{\text{current output} \times \left(\dfrac{2T}{a} - 1\right)}{\text{cost of the missing copies} + \text{tier upgrade price}} \times 100$$
+
+Where $a$ is how many copies you own now and $T$ is the next milestone count. The numerator is the extra production you end up with: output grows in proportion to the copy count (from $a$ to $T$), then doubles, for a net gain of $\text{output} \times (2T/a - 1)$. The cost of the missing copies follows the same 15%-per-copy growth as the base price.
+
+The mod scores each building as the higher of its base ratio and its milestone ratio, and that keeps the behavior sane on its own. Far from a milestone, the ×2 is spread across hundreds of ever more expensive copies, so the milestone ratio is no better than the base ratio and nothing changes. Close to one, the ×2 is reached cheaply, the milestone ratio spikes, and the building climbs to the top of the ranking.
+
+In practice: when a building is a few copies away from doubling, the mod sees that finishing the milestone is worth more than its raw per-copy value suggests, and goes for it.
+
+> 🔍 Milestone (amortised) score: [`main.js` L595–L632](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L595-L632)
 
 ---
 
@@ -32,19 +72,19 @@ Some combinations of buildings generate bonus production through synergy upgrade
 
 $$\text{adjusted ratio} = \text{ratio} \times \left(1 + \frac{\text{synergy gain}}{\text{total production}}\right)$$
 
-This adjustment only applies when the synergy boost is positive (i.e., the synergy upgrade is owned). Three types of synergy are considered:
+This adjustment only applies when the synergy boost is positive (the synergy upgrade is owned). Three types of synergy are considered:
 
 ### 1. Grandma synergies
 
-Each grandma synergy upgrade (such as "Farmer grandmas" or "Miner grandmas") links grandmas to another building. When you own such an upgrade, buying more grandmas boosts the linked building's output. The mod accounts for this: the more grandmas you own, the higher their adjusted ratio becomes — because each additional grandma also lifts the production of the synergy partner.
+Each grandma synergy upgrade (such as "Farmer grandmas" or "Miner grandmas") links grandmas to another building. When you own such an upgrade, buying more grandmas boosts the linked building's output. The mod accounts for this: the more grandmas you own, the higher their adjusted ratio becomes, because each extra grandma also lifts the production of the synergy partner.
 
 ### 2. Portal + Elder Pact
 
-If you have purchased the "Elder Pact" upgrade, portals gain an extra bonus proportional to the number of grandmas you own. The mod adds this bonus to the portal's ratio calculation.
+If you have purchased the "Elder Pact" upgrade, portals gain a bonus proportional to the number of grandmas you own. The mod adds this bonus to the portal's ratio calculation.
 
 ### 3. Standard building synergies
 
-Many building pairs have synergy upgrades (for example, a synergy linking Farms and Grandmas, or Mines and Factories). When such an upgrade is owned, buying more of one building in the pair increases the other's production. The mod measures this effect and folds it into the ratio for each building in the pair — using a different weight depending on which building in the pair is being evaluated.
+Many building pairs have synergy upgrades (for example, a synergy linking Farms and Grandmas, or Mines and Factories). When such an upgrade is owned, buying more of one building in the pair increases the other's production. The mod measures this effect and folds it into the ratio for each building in the pair, using a different weight depending on which building in the pair is being evaluated.
 
 ---
 
@@ -54,11 +94,9 @@ Auto Buy is split into two independent toggles: **Auto Buy Buildings** and **Aut
 
 **Auto Buy Upgrades** scans the store and purchases every affordable upgrade that is not on the skip list below.
 
-**Auto Buy Buildings** calculates the profitability ratio for every building and buys one copy of the highest-scoring one — subject to the priority rule below.
+**Auto Buy Buildings** scores every building (base ratio or milestone ratio, whichever is higher) and targets the single best one. It buys that building only when you can afford it; otherwise it waits and lets cookies accumulate for it, rather than spending on a lesser building. So you may see it pause for a few seconds while it saves toward the best target. That pause is intentional, not a freeze.
 
-**Strict upgrade priority:** When both toggles are active at the same time, Auto Buy Buildings will not spend on a building while any eligible upgrade is still in the store, even if that upgrade is currently unaffordable. The mod saves toward the upgrade rather than buying a building. Once the last eligible upgrade has been purchased, building purchases resume automatically.
-
-This is a deliberate trade-off: if a very expensive upgrade sits in the store for a long time, buildings are on hold until it is bought. If you prefer buildings to keep buying in the meantime, turn off Auto Buy Upgrades — building purchases then proceed without any upgrade gate.
+**Upgrade priority (affordable upgrades first):** When both toggles are active, Auto Buy Buildings stands down only while an eligible upgrade is **affordable right now**, so the upgrade gets bought first that same tick. An upgrade that is still out of reach no longer blocks building purchases: the mod keeps buying buildings (and chasing milestones), and your rising CPS will make the expensive upgrade affordable in time.
 
 The following upgrades are always skipped by Auto Buy Upgrades:
 
@@ -71,9 +109,9 @@ The following upgrades are always skipped by Auto Buy Upgrades:
 | Revoke Elder Covenant | Grandmapocalypse management |
 | One mind | Only purchased if the One Mind toggle is active (see [Automation Features](Automation-Features)) |
 | Toggle-type upgrades | Game switches, not production upgrades |
-| Any upgrade more expensive than your current cookie balance | Unaffordable |
+| Any upgrade more expensive than your spendable cookies | Unaffordable for now |
 
-> 🔍 Upgrade eligibility: [`main.js` L159–L166](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L159-L166) · Auto Buy Upgrades loop: [`main.js` L263–L277](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L263-L277) · Auto Buy Buildings loop: [`main.js` L278–L297](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L278-L297)
+> 🔍 Upgrade eligibility: [`main.js` L160–L167](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L160-L167) · Affordable-upgrade check: [`main.js` L172–L179](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L172-L179) · Auto Buy Upgrades loop: [`main.js` L272–L286](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L272-L286) · Auto Buy Buildings loop: [`main.js` L287–L312](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L287-L312)
 
 ---
 
@@ -87,7 +125,7 @@ The mod overlays a small ratio score on each building card. The color tells you 
 | Second color (default: yellow) | All buildings in the **middle** range |
 | Third color (default: green) | The building with the **best** ratio — most efficient purchase right now |
 
-All three colors are customizable from the Companion panel. See [Interface](Interface) for details.
+The score shown is the same one the auto-buy uses, so a building approaching a milestone will climb toward green as it nears the ×2. All three colors are customizable from the Companion panel. See [Interface](Interface) for details.
 
 Ratios update every game tick and after every store refresh, so the colors always reflect your current situation.
 
@@ -103,7 +141,7 @@ Auto Buy Buildings is unaffected: it always buys one unit at a time at the best 
 
 ## Lucky Reserve
 
-When the **Lucky Reserve** toggle is on, Auto Buy keeps a reserve of $CPS \times 6000$ cookies in your bank at all times. The formula behind that number:
+When the **Lucky Reserve** toggle is on, Auto Buy keeps a reserve of $CPS \times 6000$ cookies in your bank at all times. The reasoning behind that number:
 
 A golden "Lucky!" cookie pays out **15% of your current bank**, capped at $CPS \times 900$ cookies (about 15 minutes of production). 15% of the bank reaches that cap exactly when:
 
@@ -117,6 +155,6 @@ Auto Buy only spends that surplus. Buildings and upgrades that would dip the ban
 
 **Trade-off:** The reserve slows early-game purchases because your bank must stay ahead of a target that grows as your CPS grows. If you are not actively clicking golden cookies, leaving Lucky Reserve off gives faster building progression. It pays off most during late-game runs where your CPS is high and Lucky! payouts are substantial.
 
-> 🔍 Implementation: [`main.js` L303–L306](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L303-L306) (toggle flag) · reserve deducted in Auto Buy Upgrades at [`main.js` L267](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L267) and in Auto Buy Buildings at [`main.js` L281](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L281)
+> 🔍 Toggle flag: [`main.js` L317–L322](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L317-L322) · reserve deducted in Auto Buy Upgrades at [`main.js` L276](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L276) and in Auto Buy Buildings at [`main.js` L290](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L290)
 
 [← Home](Home)

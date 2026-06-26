@@ -12,7 +12,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **Note:** This feature does not click wrath cookies (the red ones during the Grandmapocalypse). That is a separate toggle.
 
-> 🔍 Implementation: [`main.js` L174–L181](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L174-L181)
+> 🔍 Implementation: [`main.js` L183–L190](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L183-L190)
 
 ---
 
@@ -24,7 +24,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **Warning:** Wrath cookies can trigger negative effects (Clot, Ruin Cookies, Elder Frenzy with penalties, etc.). Enable this toggle only if you are comfortable with those outcomes.
 
-> 🔍 Implementation: [`main.js` L182–L189](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L182-L189)
+> 🔍 Implementation: [`main.js` L191–L198](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L191-L198)
 
 ---
 
@@ -34,7 +34,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **How often:** Roughly **ten times per second** — one click every 100 ms. This is the fastest interval the mod uses. The mod resets the game's internal autoclicker detection counter after each click, which means it never triggers the "Uncanny clicker" achievement — but that reset does not protect your achievements in general. Because the mod clicks the big cookie for you, the "Neverclick" and "True Neverclick" achievements (which require never clicking the big cookie in a run) become impossible to earn while this feature is on. See [FAQ](FAQ) for the full picture on achievements.
 
-> 🔍 Implementation: [`main.js` L190–L196](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L190-L196)
+> 🔍 Implementation: [`main.js` L199–L205](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L199-L205)
 
 ---
 
@@ -48,7 +48,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 For a full explanation of how "most profitable" is calculated and what the ratio scores mean, see [Auto Buy and Profitability](Auto-Buy-and-Profitability).
 
-> 🔍 Implementation: [`main.js` L278–L297](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L278-L297)
+> 🔍 Implementation: [`main.js` L287–L312](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L287-L312)
 
 ---
 
@@ -60,7 +60,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **Note:** While this toggle is on, Auto Buy Buildings pauses any time an eligible upgrade remains in the store — even an unaffordable one. Turn this toggle off if you want buildings to buy without waiting for upgrades.
 
-> 🔍 Implementation: [`main.js` L263–L277](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L263-L277)
+> 🔍 Implementation: [`main.js` L272–L286](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L272-L286)
 
 ---
 
@@ -72,7 +72,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **Why wait for all slots to be full?** Wrinklers multiply the cookies they absorb while feeding, so letting them all reach maturity before collecting maximizes your total return.
 
-> 🔍 Implementation: [`main.js` L197–L205](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L197-L205)
+> 🔍 Implementation: [`main.js` L206–L214](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L206-L214)
 
 ---
 
@@ -84,7 +84,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **When does it harvest?** The mod waits until the lump has fully matured (roughly 23 hours of growth). It skips the earlier random window where the outcome is uncertain and acts only once the gain is a guaranteed +1. It is a no-op before that point, so it will never cost you a lump by harvesting too early.
 
-> 🔍 Implementation: [`main.js` L206–L216](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L206-L216)
+> 🔍 Implementation: [`main.js` L215–L225](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L215-L225)
 
 ---
 
@@ -98,7 +98,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 - You must have unlocked the Wizard Towers' minigame (the Grimoire).
 - The spell is cast only when the magic meter is at its absolute maximum. It is never triggered on a partially charged meter, so you will not waste magic.
 
-> 🔍 Implementation: [`main.js` L217–L224](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L217-L224)
+> 🔍 Implementation: [`main.js` L226–L233](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L226-L233)
 
 ---
 
@@ -112,7 +112,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **Important — shared magic with Spell:** "Conjure Baked Goods" and "Force the Hand of Fate" (the **Spell** toggle) draw from the **same magic meter**. Because Conjure Baked Goods costs less magic, enabling both toggles at once causes it to fire repeatedly and drain the meter before it ever reaches the maximum that Spell requires. Force the Hand of Fate will never get cast. Enable **one or the other** depending on your strategy: Spell for high-impact golden-cookie-style effects, Conjure for sustained cookie production boosts.
 
-> 🔍 Implementation: [`main.js` L225–L235](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L225-L235)
+> 🔍 Implementation: [`main.js` L234–L244](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L234-L244)
 
 ---
 
@@ -124,7 +124,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 Fortune news items can grant cookies, upgrades, or other bonuses. They appear infrequently, making them easy to miss during long sessions.
 
-> 🔍 Implementation: [`main.js` L236–L241](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L236-L241)
+> 🔍 Implementation: [`main.js` L245–L250](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L245-L250)
 
 ---
 
@@ -140,7 +140,7 @@ Fortune news items can grant cookies, upgrades, or other bonuses. They appear in
 - **Your chosen dragon aura is never touched.** The mod only advances Krumblor's level; it does not change auras.
 - **By default, the mod only pays for cookie-cost levels (0 to 4).** Levels 5 to 26 require sacrificing buildings, which the mod never does unless you also turn on Dragon Sacrifice (see below).
 
-> 🔍 Implementation: [`main.js` L242–L258](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L242-L258)
+> 🔍 Implementation: [`main.js` L251–L267](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L251-L267)
 
 ---
 
@@ -154,7 +154,7 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 **Warning:** If Auto Buy Buildings is also running, the buildings sacrificed for each dragon level will be repurchased almost immediately — so the actual cost is the price of 100 buildings at the time of the sacrifice, not a permanent loss. This can become very expensive in the mid-to-late game when building prices are high. Make sure your cookie supply is large enough before enabling both toggles together.
 
-> 🔍 Implementation: [`main.js` L259–L262](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L259-L262) (toggle flag) and [`main.js` L242–L258](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L242-L258) (checked inside Dragon)
+> 🔍 Implementation: [`main.js` L268–L271](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L268-L271) (toggle flag) and [`main.js` L251–L267](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L251-L267) (checked inside Dragon)
 
 ---
 
@@ -166,7 +166,7 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 **How it works:** The "One mind" upgrade comes with an in-game confirmation dialog. If this toggle is active and the upgrade appears in the store, Auto Buy Upgrades purchases it and automatically confirms the dialog on your behalf.
 
-> 🔍 Implementation: [`main.js` L299–L302](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L299-L302)
+> 🔍 Implementation: [`main.js` L313–L316](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L313-L316)
 
 ---
 
@@ -178,7 +178,7 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 **Note:** Lucky Reserve slows both auto-buy features noticeably early in a run while the bank is building up. If you are not chasing golden cookies, leaving this off gives faster progression.
 
-> 🔍 Implementation: [`main.js` L303–L306](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L303-L306)
+> 🔍 Implementation: [`main.js` L317–L322](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L317-L322)
 
 ---
 

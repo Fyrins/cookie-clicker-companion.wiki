@@ -4,7 +4,7 @@
 
 When the mod loads, a small panel labeled **🍪 Companion** appears in the lower-left corner of the game screen. It stays on top of the game UI at all times.
 
-> 🔍 Panel construction: [`main.js` L365–L449](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L365-L449) · Panel styles: [`main.js` L25–L53](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L25-L53)
+> 🔍 Panel construction: [`main.js` L377–L489](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L377-L489) · Panel styles: [`main.js` L26–L55](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L26-L55)
 
 ---
 
@@ -38,7 +38,7 @@ The panel body is organized into four sections:
 
 Options appear progressively as you unlock the corresponding game systems. Golden Cookie, Big Cookie, Auto Buy Buildings, Auto Buy Upgrades, and Lucky Reserve are always visible. The others are hidden until their system is available — for example, the Dragon and Dragon Sacrifice rows only appear after you obtain the "A crumbly egg" upgrade, and the Spells section appears only once the Wizard Tower minigame is active. When every row in a section is hidden (for example, Spells before you have a Grimoire), the section header is hidden as well. Each row reveals itself automatically the moment the unlock condition is met, so there is nothing to refresh manually.
 
-> 🔍 Progressive visibility logic: [`main.js` L492–L508](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L492-L508) · Feature definitions: [`main.js` L55–L70](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L55-L70)
+> 🔍 Progressive visibility logic: [`main.js` L502–L522](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L502-L522) · Feature definitions: [`main.js` L56–L72](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L56-L72)
 
 ---
 
