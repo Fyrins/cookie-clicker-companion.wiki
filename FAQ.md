@@ -111,6 +111,12 @@ Download the latest release from the mod's GitHub Releases page and replace your
 
 ---
 
+## Which Grimoire spells does the mod cast automatically?
+
+Only two: Force the Hand of Fate (the **Spell** toggle) and Conjure Baked Goods. The mod never casts any other Grimoire spell, such as Stretch Time or Spontaneous Edifice. Those stay under your manual control, so the mod will not spend magic on a spell you did not enable.
+
+---
+
 ## Should I enable both spell toggles (Spell and Conjure Baked Goods) at once?
 
 No. Both spells draw from the same Grimoire magic meter. Because Conjure Baked Goods costs less magic than Force the Hand of Fate, enabling both at once causes Conjure to fire continuously and drain the meter before it ever reaches the maximum that Spell requires. Force the Hand of Fate will never cast. Choose one based on your strategy: **Spell** for high-impact golden-cookie-style effects, **Conjure Baked Goods** for steady production boosts.

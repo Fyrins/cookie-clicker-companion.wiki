@@ -98,6 +98,8 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 - You must have unlocked the Wizard Towers' minigame (the Grimoire).
 - The spell is cast only when the magic meter is at its absolute maximum. It is never triggered on a partially charged meter, so you will not waste magic.
 
+**Only two Grimoire spells are automated.** This mod casts Force the Hand of Fate (this toggle) and Conjure Baked Goods, and nothing else. Every other spell (Stretch Time, Spontaneous Edifice, and the rest) is left for you to cast by hand, so the mod never spends your magic on a spell you did not ask for.
+
 > 🔍 Implementation: [`main.js` L226–L233](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L226-L233)
 
 ---
