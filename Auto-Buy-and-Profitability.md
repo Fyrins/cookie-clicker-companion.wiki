@@ -22,7 +22,7 @@ The result is a normalized score. Read it as "extra cookies per second gained fo
 
 **Special case:** If you do not own any copy of a building yet (you have never bought it), its production per unit cannot be measured from actual output, so the mod uses the building's base cookie-per-second value provided by the game instead.
 
-> 🔍 Ratio formula and synergy calculation: [`main.js` L539–L583](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L539-L583)
+> 🔍 Ratio formula and synergy calculation: [`main.js` L675–L721](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L675-L721)
 
 ---
 
@@ -62,7 +62,7 @@ The mod scores each building as the higher of its base ratio and its milestone r
 
 In practice: when a building is a few copies away from doubling, the mod sees that finishing the milestone is worth more than its raw per-copy value suggests, and goes for it.
 
-> 🔍 Milestone (amortised) score: [`main.js` L595–L632](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L595-L632)
+> 🔍 Milestone (amortised) score: [`main.js` L735–L771](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L735-L771)
 
 ---
 
@@ -71,6 +71,8 @@ In practice: when a building is a few copies away from doubling, the mod sees th
 Some combinations of buildings generate bonus production through synergy upgrades. The base ratio above does not capture these bonuses, so the mod adds a synergy adjustment whenever a relevant synergy upgrade has already been purchased:
 
 $$\text{adjusted ratio} = \text{ratio} \times \left(1 + \frac{\text{synergy gain}}{\text{total production}}\right)$$
+
+**Important:** the "synergy gain" in this formula is the extra production that *one additional unit* of this building contributes through the synergy — not the total synergy bonus you are currently receiving from all the units you already own. Using the total would make a building score higher and higher simply because you already own a lot of them, distorting comparisons between building types. The marginal approach keeps the ranking honest regardless of how many you have.
 
 This adjustment only applies when the synergy boost is positive (the synergy upgrade is owned). Three types of synergy are considered:
 
@@ -94,7 +96,9 @@ Auto Buy is split into two independent toggles: **Auto Buy Buildings** and **Aut
 
 **Auto Buy Upgrades** scans the store and purchases every affordable upgrade that is not on the skip list below.
 
-**Auto Buy Buildings** scores every building (base ratio or milestone ratio, whichever is higher) and targets the single best one. It buys that building only when you can afford it; otherwise it waits and lets cookies accumulate for it, rather than spending on a lesser building. So you may see it pause for a few seconds while it saves toward the best target. That pause is intentional, not a freeze.
+**Auto Buy Buildings** scores every building (base ratio or milestone ratio, whichever is higher) and buys the best one you can afford right now. It never stalls for a top-ranked building that is currently out of reach — buying a cheaper building today means more CPS today, which makes the expensive one affordable sooner.
+
+The one exception is a building type you do not own at all yet. Unlocking a new building type also triggers a cascade of tier upgrades specific to it, so the wait is worth it. During that saving pause the mod makes no building purchases, but the Stock Market automation is free to put the idle cookie surplus to work.
 
 **Upgrade priority (affordable upgrades first):** When both toggles are active, Auto Buy Buildings stands down only while an eligible upgrade is **affordable right now**, so the upgrade gets bought first that same tick. An upgrade that is still out of reach no longer blocks building purchases: the mod keeps buying buildings (and chasing milestones), and your rising CPS will make the expensive upgrade affordable in time.
 
@@ -111,7 +115,7 @@ The following upgrades are always skipped by Auto Buy Upgrades:
 | Toggle-type upgrades | Game switches, not production upgrades |
 | Any upgrade more expensive than your spendable cookies | Unaffordable for now |
 
-> 🔍 Upgrade eligibility: [`main.js` L160–L167](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L160-L167) · Affordable-upgrade check: [`main.js` L172–L179](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L172-L179) · Auto Buy Upgrades loop: [`main.js` L272–L286](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L272-L286) · Auto Buy Buildings loop: [`main.js` L287–L312](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L287-L312)
+> 🔍 Upgrade eligibility: [`main.js` L165–L172](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L165-L172) · Affordable-upgrade check: [`main.js` L177–L183](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L177-L183) · Auto Buy Upgrades loop: [`main.js` L408–L421](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L408-L421) · Auto Buy Buildings loop: [`main.js` L423–L447](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L423-L447)
 
 ---
 
@@ -155,6 +159,6 @@ Auto Buy only spends that surplus. Buildings and upgrades that would dip the ban
 
 **Trade-off:** The reserve slows early-game purchases because your bank must stay ahead of a target that grows as your CPS grows. If you are not actively clicking golden cookies, leaving Lucky Reserve off gives faster building progression. It pays off most during late-game runs where your CPS is high and Lucky! payouts are substantial.
 
-> 🔍 Toggle flag: [`main.js` L317–L322](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L317-L322) · reserve deducted in Auto Buy Upgrades at [`main.js` L276](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L276) and in Auto Buy Buildings at [`main.js` L290](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L290)
+> 🔍 Toggle flag: [`main.js` L453–L456](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L453-L456) · reserve deducted in Auto Buy Upgrades at [`main.js` L412](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L412) and in Auto Buy Buildings at [`main.js` L426](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L426)
 
 [← Home](Home)

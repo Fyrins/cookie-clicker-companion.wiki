@@ -13,6 +13,12 @@ However, the mod does play on your behalf, which has real consequences for achie
 - **"Uncanny clicker"** (click the big cookie very fast) is never earned or lost by the mod: it resets the click-speed counter on each auto-click, so that achievement stays in its current state.
 - **The shadow achievement "Third-party"** (use a mod) is granted by the web version of the game only, never on Steam.
 
+**What about the new v1.6.0 automations specifically?**
+
+- **Stock Market, Garden, Pantheon:** these perform the same actions you would take yourself — trading stocks, harvesting plants, slotting gods. Any minigame achievements tied to those actions can still unlock naturally as a side effect.
+- **Pantheon and Dragon Aura:** both pay their real in-game costs. Placing a god spends an actual worship swap (which recharges over hours). Setting the dragon aura sacrifices one building, exactly as the game's menu does. Nothing is bypassed.
+- **Spell (Force the Hand of Fate):** the mod does not inject the golden cookie result — it predicts the outcome using the game's own random seed and skips casts that would backfire. This is the same technique as the community tool [FtHoF Planner](https://joseph3079.github.io/FtHoF-Planner-v5/). No game value is written; the prediction is read-only.
+
 Bottom line: the save file stays clean from the game's perspective, but the mod plays for you. Avoid enabling automation if you care about fair records or milestone integrity.
 
 ---
@@ -113,13 +119,13 @@ Download the latest release from the mod's GitHub Releases page and replace your
 
 ## Which Grimoire spells does the mod cast automatically?
 
-Only two: Force the Hand of Fate (the **Spell** toggle) and Conjure Baked Goods. The mod never casts any other Grimoire spell, such as Stretch Time or Spontaneous Edifice. Those stay under your manual control, so the mod will not spend magic on a spell you did not enable.
+The mod automates a single spell: Force the Hand of Fate (the **Spell** toggle). As part of that safe-cast it may also cast Conjure Baked Goods internally, but only to reshuffle a predicted losing draw — it is not a feature you turn on separately. The mod never casts any other Grimoire spell, such as Stretch Time or Spontaneous Edifice. Those stay under your manual control, so the mod will not spend magic on a spell you did not enable.
 
 ---
 
-## Should I enable both spell toggles (Spell and Conjure Baked Goods) at once?
+## Is there a separate "Conjure Baked Goods" toggle?
 
-No. Both spells draw from the same Grimoire magic meter. Because Conjure Baked Goods costs less magic than Force the Hand of Fate, enabling both at once causes Conjure to fire continuously and drain the meter before it ever reaches the maximum that Spell requires. Force the Hand of Fate will never cast. Choose one based on your strategy: **Spell** for high-impact golden-cookie-style effects, **Conjure Baked Goods** for steady production boosts.
+No, not anymore. There is now a single spell toggle, **Spell** (Force the Hand of Fate). Conjure Baked Goods is no longer a feature you enable on its own — it survives only as an internal step of the safe-cast: when the Spell automation predicts a losing draw, it casts a cheap Conjure Baked Goods to reshuffle the outcome and bank a few cookies, then tries Force the Hand of Fate again on the next attempt. You do not need to configure any of this; the single Spell toggle handles it for you.
 
 ---
 
@@ -134,5 +140,17 @@ No. The mod waits until the lump is fully ripe — roughly 23 hours of growth �
 Yes. The mod stores its settings (which automations are on, your custom colors) inside your Cookie Clicker save file. It reads game state to make decisions, but it never writes cookie counts, achievement flags, or any other game values. If you remove the mod, your save is exactly as the vanilla game left it.
 
 ---
+
+## Sources and community tools
+
+The following resources were consulted during development or are referenced by this mod's features. They are useful companions if you want to go deeper into the game's mechanics.
+
+| Resource | What it covers |
+|---|---|
+| [FtHoF Planner](https://joseph3079.github.io/FtHoF-Planner-v5/) | Interactive tool that predicts Force the Hand of Fate outcomes using the same seed-based scrying technique the Spell toggle uses |
+| [Building and Upgrade Calculator](https://coderpatsy.bitbucket.io/cookies/cookies.html) | Detailed profitability calculator for buildings and upgrades; useful for cross-checking the mod's ratio scores |
+| [Cookie Clicker Wiki — Pantheon Setups](https://cookieclicker.wiki.gg/wiki/Pantheon#Setups) | Community-vetted god lineups for idle and active play; the basis for the Pantheon automation's two-god idle setup |
+| [Garden guide](https://docs.google.com/document/d/1ahOem9Lsg83gAdAMo6Cujxgcrr4c2JA9Fy8qEzw8E2I/) | Comprehensive reference for plant species, growth timings, mutation rules, and harvesting strategies |
+| [Cookie Clicker Wiki — External Resources](https://cookieclicker.wiki.gg/wiki/External_Resources) | Community hub listing tools, calculators, and guides for the full game |
 
 [← Home](Home)

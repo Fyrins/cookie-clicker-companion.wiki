@@ -4,7 +4,7 @@
 
 When the mod loads, a small panel labeled **🍪 Companion** appears in the lower-left corner of the game screen. It stays on top of the game UI at all times.
 
-> 🔍 Panel construction: [`main.js` L377–L489](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L377-L489) · Panel styles: [`main.js` L26–L55](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L26-L55)
+> 🔍 Panel construction: [`main.js` L513–L624](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L513-L624) · Panel styles: [`main.js` L26–L54](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L26-L54)
 
 ---
 
@@ -27,18 +27,19 @@ This is useful when the panel overlaps something you need to see, like a golden 
 
 ## Sections
 
-The panel body is organized into four sections:
+The panel body is organized into five sections:
 
 | Section | Options |
 |---|---|
 | **Clicks** | Golden Cookie, Wrath Cookie, Big Cookie |
-| **Automation** | Auto Buy Buildings, Auto Buy Upgrades, Wrinklers, Sugar Lumps, Fortune, Dragon, Dragon Sacrifice |
-| **Spells** | Spell, Conjure Baked Goods |
+| **Automation** | Auto Buy Buildings, Auto Buy Upgrades, Wrinklers, Sugar Lumps, Fortune, Dragon, Dragon Sacrifice, Dragon Aura |
+| **Spells** | Spell |
+| **Minigames** | Stock Market, Garden, Pantheon |
 | **Other** | One Mind, Lucky Reserve |
 
-Options appear progressively as you unlock the corresponding game systems. Golden Cookie, Big Cookie, Auto Buy Buildings, Auto Buy Upgrades, and Lucky Reserve are always visible. The others are hidden until their system is available — for example, the Dragon and Dragon Sacrifice rows only appear after you obtain the "A crumbly egg" upgrade, and the Spells section appears only once the Wizard Tower minigame is active. When every row in a section is hidden (for example, Spells before you have a Grimoire), the section header is hidden as well. Each row reveals itself automatically the moment the unlock condition is met, so there is nothing to refresh manually.
+Options appear progressively as you unlock the corresponding game systems. Golden Cookie, Big Cookie, Auto Buy Buildings, Auto Buy Upgrades, and Lucky Reserve are always visible. The others are hidden until their system is available — for example, the Dragon and Dragon Sacrifice rows only appear after you obtain the "A crumbly egg" upgrade, the Spells section appears only once the Wizard Tower minigame is active, and each Minigames row (Stock Market, Garden, Pantheon) appears once you have spent a sugar lump on the matching building (Bank, Farm, Temple). When every row in a section is hidden (for example, Spells before you have a Grimoire), the section header is hidden as well. Each row reveals itself automatically the moment the unlock condition is met, so there is nothing to refresh manually.
 
-> 🔍 Progressive visibility logic: [`main.js` L502–L522](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L502-L522) · Feature definitions: [`main.js` L56–L72](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L56-L72)
+> 🔍 Progressive visibility logic: [`main.js` L642–L658](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L642-L658) · Feature definitions: [`main.js` L56–L74](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L56-L74)
 
 ---
 

@@ -11,13 +11,17 @@ Your settings (which automations are on, your custom ratio colors) are saved ins
 ## What the mod does
 
 - Clicks golden cookies, reindeer, wrath cookies, and the big cookie automatically.
-- Buys the most profitable building or affordable upgrade in the shop each tick.
+- Buys the best affordable building each tick; only saves toward a more expensive one when it would unlock a brand-new building type and its entire upgrade line. Always buys affordable upgrades before spending on buildings.
 - Collects wrinklers once every slot is filled with a fully grown one.
 - Harvests sugar lumps as soon as they are fully ripe (gain guaranteed, never early).
-- Casts the Grimoire's "Force the Hand of Fate" spell when the magic meter is completely full.
-- Casts "Conjure Baked Goods" from the Grimoire whenever enough magic is available (shares the magic meter with Spell — enable one or the other, not both).
+- Predicts the result of the Grimoire's "Force the Hand of Fate" spell using the game's own seed before committing to it. Casts only when a golden cookie is guaranteed; if the next draw would backfire, it casts a cheap "Conjure Baked Goods" first to reshuffle the outcome, then tries again next tick.
 - Clicks fortune news items in the ticker.
 - Trains Krumblor the dragon all the way to his final level, at the game's own pace.
+- Sets Krumblor's primary aura to Radiant Appetite (×2 production) once it becomes available at dragon level 19, paying the real in-game switching cost exactly once.
+- Trades Bank stocks conservatively: buys during an uptrend when the price dips below its long-run average, and sells everything on a downturn once back in profit. Automatically hires brokers from the Bank's surplus to reduce transaction fees. Never dips into the Lucky Reserve.
+- Optionally upgrades Market Offices inside the Bank to expand warehouse capacity, enabling larger and more profitable stock positions — each office level requires sacrificing some Cursors, which Auto Buy Buildings repurchases automatically.
+- Harvests garden plants near the end of their lifespan and replants the same species in place. Immortal plants are left untouched.
+- Places an efficient idle lineup in the Pantheon — Mokalsium in the diamond slot, Jeremy in the ruby slot — using real worship swaps. The jade slot is left empty on purpose.
 - Optionally keeps a $CPS \times 6000$ cookie reserve in your bank so golden "Lucky!" cookies always pay their maximum amount.
 - Displays a profitability score on each building card in the shop so you can see at a glance what is worth buying.
 
@@ -25,8 +29,8 @@ Every feature can be turned on or off individually. Nothing is forced. Options t
 
 ## Pages
 
-- [Automation Features](Automation-Features) — every automation explained in plain language
+- [Automation Features](Automation-Features) — every automation explained in plain language, including the Minigames section (Stock Market, Garden, Pantheon)
 - [Auto Buy and Profitability](Auto-Buy-and-Profitability) — how the mod decides what to buy, including the math
 - [Interface](Interface) — guide to the Companion panel
 - [Localization](Localization) — supported languages and how to contribute a translation
-- [FAQ](FAQ) — common questions about cheating, achievements, compatibility, and setup
+- [FAQ](FAQ) — common questions about cheating, achievements, compatibility, and setup — includes a Sources section linking to community tools used or referenced by this mod

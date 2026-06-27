@@ -12,7 +12,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **Note:** This feature does not click wrath cookies (the red ones during the Grandmapocalypse). That is a separate toggle.
 
-> 🔍 Implementation: [`main.js` L183–L190](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L183-L190)
+> 🔍 Implementation: [`main.js` L206–L212](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L206-L212)
 
 ---
 
@@ -24,7 +24,7 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **Warning:** Wrath cookies can trigger negative effects (Clot, Ruin Cookies, Elder Frenzy with penalties, etc.). Enable this toggle only if you are comfortable with those outcomes.
 
-> 🔍 Implementation: [`main.js` L191–L198](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L191-L198)
+> 🔍 Implementation: [`main.js` L214–L220](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L214-L220)
 
 ---
 
@@ -34,21 +34,21 @@ Each automation in Cookie Clicker Companion can be turned on or off independentl
 
 **How often:** Roughly **ten times per second** — one click every 100 ms. This is the fastest interval the mod uses. The mod resets the game's internal autoclicker detection counter after each click, which means it never triggers the "Uncanny clicker" achievement — but that reset does not protect your achievements in general. Because the mod clicks the big cookie for you, the "Neverclick" and "True Neverclick" achievements (which require never clicking the big cookie in a run) become impossible to earn while this feature is on. See [FAQ](FAQ) for the full picture on achievements.
 
-> 🔍 Implementation: [`main.js` L199–L205](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L199-L205)
+> 🔍 Implementation: [`main.js` L222–L228](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L222-L228)
 
 ---
 
 ## Auto Buy Buildings
 
-**What it does:** Calculates the profitability ratio for every building and buys one copy of the highest-scoring one each check.
+**What it does:** Calculates the profitability ratio for every building and buys the best one you can currently afford each check. It never stalls for a top-ranked building that is out of reach — buying a cheaper building now means more CPS now, which gets you to the expensive one faster. The one exception is a building type you do not own at all yet: unlocking a new building also unlocks its entire upgrade line, so the mod saves toward it instead of spending on a lesser option.
 
 **How often:** Checks roughly **twice per second**.
 
-**Strict upgrade priority:** When Auto Buy Upgrades is also active, this toggle will not spend on a building while any eligible upgrade is still in the store — even an unaffordable one. The mod saves toward that upgrade instead. Once every eligible upgrade is purchased, building buys resume. Disable Auto Buy Upgrades if you want buildings to buy without any upgrade gate.
+**Upgrade priority:** When Auto Buy Upgrades is also active, this toggle stands down only while an eligible upgrade is **affordable right now** — the upgrade is purchased that same tick, then building purchases resume. Unaffordable upgrades do not block buildings: the mod keeps buying buildings until your CPS catches up.
 
 For a full explanation of how "most profitable" is calculated and what the ratio scores mean, see [Auto Buy and Profitability](Auto-Buy-and-Profitability).
 
-> 🔍 Implementation: [`main.js` L287–L312](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L287-L312)
+> 🔍 Implementation: [`main.js` L423–L447](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L423-L447)
 
 ---
 
@@ -58,9 +58,9 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **How often:** Checks roughly **twice per second**.
 
-**Note:** While this toggle is on, Auto Buy Buildings pauses any time an eligible upgrade remains in the store — even an unaffordable one. Turn this toggle off if you want buildings to buy without waiting for upgrades.
+**Note:** While this toggle is on, Auto Buy Buildings stands down only while an eligible upgrade is **affordable right now**. Unaffordable upgrades do not stall building purchases — the mod keeps buying buildings until your CPS catches up to the upgrade's price.
 
-> 🔍 Implementation: [`main.js` L272–L286](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L272-L286)
+> 🔍 Implementation: [`main.js` L408–L421](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L408-L421)
 
 ---
 
@@ -72,7 +72,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **Why wait for all slots to be full?** Wrinklers multiply the cookies they absorb while feeding, so letting them all reach maturity before collecting maximizes your total return.
 
-> 🔍 Implementation: [`main.js` L206–L214](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L206-L214)
+> 🔍 Implementation: [`main.js` L229–L236](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L229-L236)
 
 ---
 
@@ -84,37 +84,23 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 **When does it harvest?** The mod waits until the lump has fully matured (roughly 23 hours of growth). It skips the earlier random window where the outcome is uncertain and acts only once the gain is a guaranteed +1. It is a no-op before that point, so it will never cost you a lump by harvesting too early.
 
-> 🔍 Implementation: [`main.js` L215–L225](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L215-L225)
+> 🔍 Implementation: [`main.js` L238–L247](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L238-L247)
 
 ---
 
 ## Spell (Force the Hand of Fate)
 
-**What it does:** Casts the Grimoire spell "Force the Hand of Fate" automatically when the magic meter is completely full.
+**What it does:** Casts the Grimoire spell "Force the Hand of Fate" — but only when the outcome is guaranteed to be a golden cookie. Before every cast, the mod peeks at the result by replaying the game's own random draw in isolation (without actually committing to anything). If the draw would produce a wrath cookie, the mod skips the cast and instead casts a cheap "Conjure Baked Goods" to advance the spell counter. Advancing the counter changes what the next draw will produce. The mod then waits for the magic meter to refill and tries again. This technique — previewing the outcome and steering around bad results — is the same approach used by the community tool [FtHoF Planner](https://joseph3079.github.io/FtHoF-Planner-v5/).
 
 **How often:** Checks roughly **twice per second**.
 
-**Requirements:**
-- You must have unlocked the Wizard Towers' minigame (the Grimoire).
-- The spell is cast only when the magic meter is at its absolute maximum. It is never triggered on a partially charged meter, so you will not waste magic.
+**Requirements:** You must have unlocked the Wizard Towers' minigame (the Grimoire). The spell is only attempted when the magic meter is completely full.
 
-**Only two Grimoire spells are automated.** This mod casts Force the Hand of Fate (this toggle) and Conjure Baked Goods, and nothing else. Every other spell (Stretch Time, Spontaneous Edifice, and the rest) is left for you to cast by hand, so the mod never spends your magic on a spell you did not ask for.
+**How the backfire risk works:** The chance of a backfire is $f = 0.15 + 0.15\,g$, where $g$ is the number of golden cookies already visible on screen. With a clear screen the base risk is 15%; it rises sharply if multiple golden cookies are already present. The mod commits to the spell only when the seeded preview confirms success.
 
-> 🔍 Implementation: [`main.js` L226–L233](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L226-L233)
+**This is the only spell toggle.** "Conjure Baked Goods" is no longer a feature of its own — it now exists purely as an internal step of this safe-cast (the cheap spell fired to reshuffle a losing draw). Every other Grimoire spell — Stretch Time, Spontaneous Edifice, and so on — is left for you to cast by hand. The mod never spends your magic on a spell you did not enable.
 
----
-
-## Conjure Baked Goods
-
-**What it does:** Automatically casts the Grimoire spell "Conjure Baked Goods" whenever the magic meter holds enough to cover its cost.
-
-**How often:** Checks roughly **twice per second**.
-
-**Requirements:** You must have unlocked the Wizard Towers' minigame (the Grimoire).
-
-**Important — shared magic with Spell:** "Conjure Baked Goods" and "Force the Hand of Fate" (the **Spell** toggle) draw from the **same magic meter**. Because Conjure Baked Goods costs less magic, enabling both toggles at once causes it to fire repeatedly and drain the meter before it ever reaches the maximum that Spell requires. Force the Hand of Fate will never get cast. Enable **one or the other** depending on your strategy: Spell for high-impact golden-cookie-style effects, Conjure for sustained cookie production boosts.
-
-> 🔍 Implementation: [`main.js` L234–L244](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L234-L244)
+> 🔍 Implementation: [`main.js` L249–L274](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L249-L274)
 
 ---
 
@@ -126,7 +112,7 @@ For a full explanation of how "most profitable" is calculated and what the ratio
 
 Fortune news items can grant cookies, upgrades, or other bonuses. They appear infrequently, making them easy to miss during long sessions.
 
-> 🔍 Implementation: [`main.js` L245–L250](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L245-L250)
+> 🔍 Implementation: [`main.js` L363–L367](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L363-L367)
 
 ---
 
@@ -139,10 +125,10 @@ Fortune news items can grant cookies, upgrades, or other bonuses. They appear in
 **Key points:**
 - The mod uses the game's own upgrade routine. Sounds play normally, and the "Here be dragon" achievement fires at level 27 exactly as it would if you had clicked the upgrade button yourself.
 - The mod is a no-op once Krumblor is fully trained — there is no risk of it doing anything unexpected after that.
-- **Your chosen dragon aura is never touched.** The mod only advances Krumblor's level; it does not change auras.
+- **This toggle does not change dragon auras.** It only advances Krumblor's level. Aura selection is handled by the separate Dragon Aura toggle (see below).
 - **By default, the mod only pays for cookie-cost levels (0 to 4).** Levels 5 to 26 require sacrificing buildings, which the mod never does unless you also turn on Dragon Sacrifice (see below).
 
-> 🔍 Implementation: [`main.js` L251–L267](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L251-L267)
+> 🔍 Implementation: [`main.js` L369–L384](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L369-L384)
 
 ---
 
@@ -156,7 +142,21 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 **Warning:** If Auto Buy Buildings is also running, the buildings sacrificed for each dragon level will be repurchased almost immediately — so the actual cost is the price of 100 buildings at the time of the sacrifice, not a permanent loss. This can become very expensive in the mid-to-late game when building prices are high. Make sure your cookie supply is large enough before enabling both toggles together.
 
-> 🔍 Implementation: [`main.js` L268–L271](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L268-L271) (toggle flag) and [`main.js` L251–L267](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L251-L267) (checked inside Dragon)
+> 🔍 Implementation: [`main.js` L386–L389](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L386-L389) (toggle flag) and [`main.js` L369–L384](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L369-L384) (checked inside Dragon)
+
+---
+
+## Dragon Aura
+
+**What it does:** Sets Krumblor's primary dragon aura to Radiant Appetite, which doubles your total cookie production, as soon as that aura becomes available.
+
+**How often:** Checks roughly **twice per second**, but this is a one-time action. Once Radiant Appetite is the active primary aura, every subsequent check does nothing.
+
+**Requirements:** This toggle is only visible once you have the "A crumbly egg" upgrade. Radiant Appetite becomes selectable at dragon level 19.
+
+**Real cost:** Switching a dragon aura in Cookie Clicker sacrifices one unit of the highest-level building you currently own — the same cost the in-game menu charges when you drag an aura in manually. The mod pays this cost exactly once. After that, the aura is set and the toggle never acts again.
+
+> 🔍 Implementation: [`main.js` L390–L406](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L390-L406)
 
 ---
 
@@ -168,19 +168,95 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 **How it works:** The "One mind" upgrade comes with an in-game confirmation dialog. If this toggle is active and the upgrade appears in the store, Auto Buy Upgrades purchases it and automatically confirms the dialog on your behalf.
 
-> 🔍 Implementation: [`main.js` L313–L316](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L313-L316)
+> 🔍 Implementation: [`main.js` L449–L452](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L449-L452)
 
 ---
 
 ## Lucky Reserve
 
-**What it does:** This is a modifier for Auto Buy Buildings and Auto Buy Upgrades, not a standalone automation. When enabled, both auto-buy features keep a reserve of $CPS \times 6000$ cookies in your bank and spend only the surplus above that threshold.
+**What it does:** A deliberate savings mode: when enabled, both auto-buy features pause all purchases until your cookie total exceeds $CPS \times 6000$, then spend only the surplus above that threshold. Any purchase that would dip the bank below the reserve is deferred.
 
 **Why $CPS \times 6000$?** A golden "Lucky!" cookie pays out up to 15% of your current bank, capped at $CPS \times 6000$ cookies. Maintaining that reserve ensures every Lucky! you click pays its maximum possible amount. See [Auto Buy and Profitability](Auto-Buy-and-Profitability) for the full explanation.
 
 **Note:** Lucky Reserve slows both auto-buy features noticeably early in a run while the bank is building up. If you are not chasing golden cookies, leaving this off gives faster progression.
 
-> 🔍 Implementation: [`main.js` L317–L322](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L317-L322)
+> 🔍 Implementation: [`main.js` L453–L456](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L453-L456)
+
+---
+
+---
+
+## Stock Market
+
+**What it does:** Trades stocks in the Bank minigame using a mean-reversion strategy. When a stock is trending upward and its current price is at least 10% below its long-run average value, the mod buys some shares. When the trend turns downward and the price is still above the average paid, it sells the entire holding.
+
+**How often:** Checks roughly **twice per second**.
+
+**Requirements:** You must have unlocked the Bank minigame (spend a sugar lump on your Bank).
+
+**What the resting price is:** Every stock has a natural value it tends to drift back toward. That resting value is:
+
+$$V_{\text{rest}} = 10 + 10 \times \text{id} + (L - 1)$$
+
+where $\text{id}$ is the building's position in the shop (0 for Cursors, 1 for Grandmas, and so on up to 18 for Cortex Bakers) and $L$ is your Bank's current level. Higher-tier buildings have higher resting prices. Buying when a stock is well below this value is the core of the mean-reversion logic.
+
+**Buildings and upgrades come first:** Stock trading never competes with your growth. On each tick, if the auto-buy is about to spend cookies on a building or upgrade, the market skips buying entirely — it only invests the leftover surplus above the Lucky Reserve that the auto-buy will not use this tick. Purchases that raise your CPS always win the shared cookie pool over trading. Of whatever surplus is left, the mod invests at most 25% per tick. During the saving pause for a brand-new building type, however, the auto-buy is making no purchases — so the market can put the full idle surplus to work.
+
+**Brokers:** The mod automatically hires brokers from the Bank's spare cookies. Each broker reduces the base transaction fee (20%) by 5 percentage points, lowering what you pay on every buy order. Brokers are hired from surplus cookies that neither buildings nor upgrades have claimed.
+
+**Selling is always allowed.** Selling only adds cookies, so it is never gated by the auto-buy. On a downward trend, every unit in a stock is sold if the current price is still above the average purchase price. If a position is underwater, the mod does nothing and waits for a recovery rather than locking in a loss.
+
+**Note:** Stock prices are influenced by random events and are not fully predictable. This is a heuristic strategy, not a guarantee of profit.
+
+> 🔍 Implementation: [`main.js` L276–L311](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L276-L311)
+
+---
+
+## Market Offices
+
+**What it does:** Upgrades the Market Office inside the Bank, which expands the warehouse. A larger warehouse allows you to hold more shares of each stock, which means larger positions and, in turn, larger profits from the Stock Market automation.
+
+**This toggle is opt-in.** The mod never upgrades offices without it. Enable it only once you are comfortable letting the mod spend Cursors on upgrades.
+
+**How it works:** Each office level costs a fixed number of Cursors, which are removed from your buildings instantly. If Auto Buy Buildings is also running, those Cursors are typically repurchased within a few seconds. The real cost is the cookie price of those Cursors at the moment of the upgrade, not a permanent loss.
+
+**Sugar level gate:** Office upgrades are locked behind your Cursor building's sugar level. A new level becomes available only after you have spent the required number of sugar lumps on your Cursors — so Market Offices does nothing until that condition is met.
+
+**Requirements:** You must have unlocked the Bank minigame (spend a sugar lump on your Bank). This toggle is hidden until that requirement is met.
+
+---
+
+## Garden
+
+**What it does:** Harvests garden plants when they are close to the end of their lifespan and immediately replants the same species in the same spot, keeping the garden productive without attention.
+
+**How often:** Checks roughly **twice per second**.
+
+**Requirements:** You must have unlocked the Farm minigame (spend a sugar lump on your Farm).
+
+**When does it harvest?** A plant's age is tracked on a scale from 0 to 100. The mod acts when a plant is both fully mature *and* has reached age 90 or above — leaving a 10-point buffer before the plant would wither and vanish. This margin absorbs an unusually large age tick (for example, the speed-up caused by a nearby immortal Elderwort) so plants are never lost unharvested.
+
+**Immortal plants are left alone.** Species that never die — such as Elderwort — are skipped entirely.
+
+**Warning:** This automation is destructive. Whatever is planted in your garden will be harvested and replaced. It is not suitable for players trying to breed new species through mutations, since mutations require leaving specific plants undisturbed and in place. If mutation-farming is your goal, keep this toggle off.
+
+> 🔍 Implementation: [`main.js` L313–L335](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L313-L335)
+
+---
+
+## Pantheon
+
+**What it does:** Slots an efficient idle lineup in your Pantheon — Mokalsium (the Mother) in the diamond slot and Jeremy (Industry) in the ruby slot — and then becomes a permanent no-op once the lineup is in place.
+
+**How often:** Checks roughly **twice per second**, but it acts at most twice total (one swap per slot).
+
+**Requirements:** You must have unlocked the Temple minigame (spend a sugar lump on your Temple). The mod waits if you are out of worship swaps.
+
+**Why only two gods, and why is jade left empty?** The strongest idle candidate for the jade slot is Holobore, but Holobore un-slots itself and refunds all your swaps the instant a golden cookie is clicked — which the Golden Cookie automation does continuously. Every other reasonable jade god carries a net production penalty under this mod's setup. An empty jade slot is guaranteed to never hurt you.
+
+**Worship swaps:** Placing a god costs one real worship swap, exactly as if you had dragged it into position in the game's own Pantheon menu. Swaps recharge slowly (roughly 1 hour, 4 hours, and 16 hours per slot). The mod places one god per tick, so the full lineup costs two swaps spread across two ticks. After that, the gods stay in place and nothing changes.
+
+> 🔍 Implementation: [`main.js` L337–L361](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L337-L361)
 
 ---
 
@@ -191,16 +267,20 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 | Golden Cookie | ~2×/sec | Golden cookie or reindeer on screen |
 | Wrath Cookie | ~2×/sec | Wrath cookie on screen |
 | Big Cookie | ~10×/sec | Always |
-| Auto Buy Buildings | ~2×/sec | Highest-ratio building affordable and no eligible upgrade waiting (when Auto Buy Upgrades is on) |
+| Auto Buy Buildings | ~2×/sec | Best affordable building each tick; saves only when the top target is a building type not yet owned |
 | Auto Buy Upgrades | ~2×/sec | Any affordable eligible upgrade in store |
 | Wrinklers | ~2×/sec | All wrinkler slots fully grown |
 | Sugar Lumps | ~2×/sec | Lump has fully matured (~23 h) |
-| Spell | ~2×/sec | Grimoire magic meter at maximum |
-| Conjure Baked Goods | ~2×/sec | Grimoire has enough magic for the spell cost |
 | Fortune | ~2×/sec | Fortune news item in ticker |
 | Dragon | ~2×/sec | Next dragon level is affordable (cookie-cost levels only by default) |
 | Dragon Sacrifice | Permission flag | Allows Dragon to also advance through sacrifice levels (5–26) |
+| Dragon Aura | ~2×/sec | Dragon level ≥ 19 and Radiant Appetite not yet set (fires once) |
+| Spell | ~2×/sec | Magic meter full; outcome previewed as golden cookie |
+| Stock Market | ~2×/sec | Sell on a downturn in profit; buy only the surplus the auto-buy will not spend this tick; hire brokers from spare cookies |
+| Market Offices | ~2×/sec | Next office level unlocked (sugar gate met) and toggle enabled (opt-in) |
+| Garden | ~2×/sec | Plant is mature and age ≥ 90 out of 100 |
+| Pantheon | ~2×/sec | Target god not yet placed and a swap is available (fires at most twice) |
 | One Mind | Permission flag | Allows Auto Buy Upgrades to buy "One mind" |
-| Lucky Reserve | Modifier | Keeps $CPS \times 6000$ in bank; auto-buy features spend the surplus |
+| Lucky Reserve | Modifier | Keeps $CPS \times 6000$ in bank; auto-buy and Stock Market spend the surplus |
 
 [← Home](Home)
