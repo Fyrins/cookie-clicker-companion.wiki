@@ -6,7 +6,7 @@
 
 Cookie Clicker Companion is a mod that automates the repetitive tasks in Cookie Clicker — clicking golden cookies, purchasing buildings, training your dragon — so you can focus on strategy rather than constant clicking. It never modifies your saved values or injects cookies, and leaves you fully in control of every meaningful decision. That said, because it plays on your behalf, it does affect achievements: some become trivially easy, others (like "Neverclick") become impossible while the mod runs. See [FAQ](FAQ) for the full picture.
 
-Your settings (which automations are on, your custom ratio colors) are saved inside your Cookie Clicker save file and restored automatically each session. No need to reconfigure after reloading the game.
+Your settings (which automations are on, your strategy mode, your custom ratio colors) are saved inside your Cookie Clicker save file and restored automatically each session. No need to reconfigure after reloading the game.
 
 ## What the mod does
 
@@ -18,9 +18,10 @@ Your settings (which automations are on, your custom ratio colors) are saved ins
 - Clicks fortune news items in the ticker.
 - Trains Krumblor the dragon all the way to his final level, at the game's own pace.
 - Sets Krumblor's primary aura to Radiant Appetite (×2 production) once it becomes available at dragon level 19, paying the real in-game switching cost exactly once.
-- Trades Bank stocks conservatively: buys during an uptrend when the price dips below its long-run average, and sells everything on a downturn once back in profit. Automatically hires brokers from the Bank's surplus to reduce transaction fees. Never dips into the Lucky Reserve.
+- Trades Bank stocks conservatively: buys during an uptrend when the price dips below its long-run average, and sells once a profit target is reached or on a sharp downturn while still in profit. Automatically hires brokers from the Bank's surplus to reduce transaction fees. Never dips into the Lucky Reserve.
 - Optionally upgrades Market Offices inside the Bank to expand warehouse capacity, enabling larger and more profitable stock positions — each office level requires sacrificing some Cursors, which Auto Buy Buildings repurchases automatically.
 - Harvests garden plants near the end of their lifespan and replants the same species in place. Immortal plants are left untouched.
+- Optionally fills every garden plot with Golden clover, which stacks per tile to roughly double how often golden cookies appear — potentially the single largest passive income lever in the game. Requires the Turbo-charged soil upgrade and the Golden clover seed.
 - Places an efficient idle lineup in the Pantheon — Mokalsium in the diamond slot, Jeremy in the ruby slot — using real worship swaps. The jade slot is left empty on purpose.
 - Optionally keeps a $CPS \times 6000$ cookie reserve in your bank so golden "Lucky!" cookies always pay their maximum amount.
 - Displays a profitability score on each building card in the shop so you can see at a glance what is worth buying.
@@ -29,8 +30,10 @@ Every feature can be turned on or off individually. Nothing is forced. Options t
 
 ## Pages
 
-- [Automation Features](Automation-Features) — every automation explained in plain language, including the Minigames section (Stock Market, Garden, Pantheon)
-- [Auto Buy and Profitability](Auto-Buy-and-Profitability) — how the mod decides what to buy, including the math
+- [Strategy Modes](Strategy-Modes) — the Grind, Investor, and Manual presets and what each one configures
+- [Automation Features](Automation-Features) — every automation explained in plain language, including the Minigames section (Stock Market, Garden, Golden Clover Garden, Pantheon)
+- [Auto Buy and Profitability](Auto-Buy-and-Profitability) — how the mod decides what to buy, including the math and the patience floor
+- [Golden Clover Garden](Golden-Clover-Garden) — how the Golden clover automation boosts golden-cookie frequency
 - [Interface](Interface) — guide to the Companion panel
 - [Localization](Localization) — supported languages and how to contribute a translation
 - [FAQ](FAQ) — common questions about cheating, achievements, compatibility, and setup — includes a Sources section linking to community tools used or referenced by this mod

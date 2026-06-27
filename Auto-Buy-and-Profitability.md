@@ -100,6 +100,14 @@ Auto Buy is split into two independent toggles: **Auto Buy Buildings** and **Aut
 
 The one exception is a building type you do not own at all yet. Unlocking a new building type also triggers a cascade of tier upgrades specific to it, so the wait is worth it. During that saving pause the mod makes no building purchases, but the Stock Market automation is free to put the idle cookie surplus to work.
 
+**Patience floor — avoiding wasteful purchases:** Even among buildings you can afford right now, not every purchase is worth making. The mod compares the best affordable building's ratio against the ratio of the single most efficient building in the entire shop — whether you can afford it yet or not. It only buys if:
+
+$$\text{ratio}_{\text{affordable}} \ge 0.05 \times \text{ratio}_{\text{best}}$$
+
+If the best thing you can buy today is less than one-twentieth as efficient as the top building overall, the mod skips the purchase entirely and lets your cookie total grow. This prevents a steady bleed of cookies into near-worthless cheap buildings while a much better one is just out of reach — and is what allows the mod to eventually afford the top-tier buildings that deliver the largest CPS gains. In Grind mode this is especially impactful: the patience floor keeps your bank building toward a genuinely good next purchase rather than draining it on marginal ones.
+
+> 🔍 Patience floor: [`src/toggles/buybuildings.js`](https://github.com/Fyrins/cookie-clicker-companion/blob/main/src/toggles/buybuildings.js)
+
 **Upgrade priority (affordable upgrades first):** When both toggles are active, Auto Buy Buildings stands down only while an eligible upgrade is **affordable right now**, so the upgrade gets bought first that same tick. An upgrade that is still out of reach no longer blocks building purchases: the mod keeps buying buildings (and chasing milestones), and your rising CPS will make the expensive upgrade affordable in time.
 
 The following upgrades are always skipped by Auto Buy Upgrades:

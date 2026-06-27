@@ -188,7 +188,9 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 ## Stock Market
 
-**What it does:** Trades stocks in the Bank minigame using a mean-reversion strategy. When a stock is trending upward and its current price is at least 10% below its long-run average value, the mod buys some shares. When the trend turns downward and the price is still above the average paid, it sells the entire holding.
+**What it does:** Trades stocks in the Bank minigame using a mean-reversion strategy. When a stock is trending upward and its current price is at least 10% below its long-run average value, the mod buys some shares. It exits a position in two situations: if the price has risen enough above what you paid (about 8% in Investor mode, about 15% otherwise), it takes profit and closes the position; alternatively, if the price is turning sharply downward while the position is still in profit, it sells to lock in the gain before the price falls further.
+
+**Note on timing:** The Bank minigame updates prices roughly once per minute and its trends play out over many minutes or hours. This is a slow, idle mechanic — meaningful gains build up over long sessions, not within a few minutes.
 
 **How often:** Checks roughly **twice per second**.
 
@@ -208,7 +210,7 @@ where $\text{id}$ is the building's position in the shop (0 for Cursors, 1 for G
 
 **Note:** Stock prices are influenced by random events and are not fully predictable. This is a heuristic strategy, not a guarantee of profit.
 
-> 🔍 Implementation: [`main.js` L276–L311](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L276-L311)
+> 🔍 Implementation: [`src/toggles/market.js`](https://github.com/Fyrins/cookie-clicker-companion/blob/main/src/toggles/market.js)
 
 ---
 
@@ -244,6 +246,24 @@ where $\text{id}$ is the building's position in the shop (0 for Cursors, 1 for G
 
 ---
 
+## Golden Clover Garden
+
+**What it does:** Fills every plot in your garden with Golden clover plants and keeps them maintained. Each mature Golden clover tile boosts how often golden cookies appear on screen, and the bonuses stack across all tiles — a full garden can roughly double the golden-cookie appearance rate, which translates directly into more Lucky! payouts, Frenzy bonuses, and Force the Hand of Fate opportunities.
+
+**How often:** Checks roughly **twice per second**.
+
+**Requirements:** Two conditions must both be met for this toggle to appear:
+- The **"Turbo-charged soil"** upgrade must be purchased. This makes planting free. Without it, each seed costs roughly $CPS \times 7500$ cookies — far too expensive — and the mod never spends cookies to plant, so the feature simply does nothing until this upgrade is owned.
+- The **Golden clover seed** must be unlocked (discovered through garden cross-pollination and saved to your seed log).
+
+**Warning:** Like the Garden automation, this is destructive — it harvests non-immortal plants and replaces them with Golden clover. It is not suitable for mutation breeding. Immortal plants are left untouched.
+
+For the full explanation including the frequency math and soil bonuses, see [Golden Clover Garden](Golden-Clover-Garden).
+
+> 🔍 Implementation: [`src/toggles/clovergarden.js`](https://github.com/Fyrins/cookie-clicker-companion/blob/main/src/toggles/clovergarden.js)
+
+---
+
 ## Pantheon
 
 **What it does:** Slots an efficient idle lineup in your Pantheon — Mokalsium (the Mother) in the diamond slot and Jeremy (Industry) in the ruby slot — and then becomes a permanent no-op once the lineup is in place.
@@ -276,9 +296,10 @@ where $\text{id}$ is the building's position in the shop (0 for Cursors, 1 for G
 | Dragon Sacrifice | Permission flag | Allows Dragon to also advance through sacrifice levels (5–26) |
 | Dragon Aura | ~2×/sec | Dragon level ≥ 19 and Radiant Appetite not yet set (fires once) |
 | Spell | ~2×/sec | Magic meter full; outcome previewed as golden cookie |
-| Stock Market | ~2×/sec | Sell on a downturn in profit; buy only the surplus the auto-buy will not spend this tick; hire brokers from spare cookies |
+| Stock Market | ~2×/sec | Take profit once price clears purchase price by set margin (~8% Investor / ~15% otherwise); bail on sharp downturn while in profit; buy surplus the auto-buy will not spend this tick; hire brokers from spare cookies |
 | Market Offices | ~2×/sec | Next office level unlocked (sugar gate met) and toggle enabled (opt-in) |
 | Garden | ~2×/sec | Plant is mature and age ≥ 90 out of 100 |
+| Golden Clover Garden | ~2×/sec | Plot is empty or contains a non-immortal non-clover plant; requires Turbo-charged soil + Golden clover seed |
 | Pantheon | ~2×/sec | Target god not yet placed and a swap is available (fires at most twice) |
 | One Mind | Permission flag | Allows Auto Buy Upgrades to buy "One mind" |
 | Lucky Reserve | Modifier | Keeps $CPS \times 6000$ in bank; auto-buy and Stock Market spend the surplus |
