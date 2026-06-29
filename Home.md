@@ -4,7 +4,7 @@
 
 # Cookie Clicker Companion
 
-Cookie Clicker Companion is a mod that automates the repetitive tasks in Cookie Clicker — clicking golden cookies, purchasing buildings, training your dragon — so you can focus on strategy rather than constant clicking. It never modifies your saved values or injects cookies, and leaves you fully in control of every meaningful decision. That said, because it plays on your behalf, it does affect achievements: some become trivially easy, others (like "Neverclick") become impossible while the mod runs. See [FAQ](FAQ) for the full picture.
+Cookie Clicker Companion (v2.1.0) is a mod that automates the repetitive tasks in Cookie Clicker — clicking golden cookies, purchasing buildings, training your dragon — so you can focus on strategy rather than constant clicking. It never modifies your saved values or injects cookies, and leaves you fully in control of every meaningful decision. That said, because it plays on your behalf, it does affect achievements: some become trivially easy, others (like "Neverclick") become impossible while the mod runs. See [FAQ](FAQ) for the full picture.
 
 Your settings (which automations are on, your strategy mode, your custom ratio colors) are saved inside your Cookie Clicker save file and restored automatically each session. No need to reconfigure after reloading the game.
 
@@ -18,12 +18,13 @@ Your settings (which automations are on, your strategy mode, your custom ratio c
 - Clicks fortune news items in the ticker.
 - Trains Krumblor the dragon all the way to his final level, at the game's own pace.
 - Sets Krumblor's primary aura to Radiant Appetite (×2 production) once it becomes available at dragon level 19, paying the real in-game switching cost exactly once.
-- Trades Bank stocks conservatively: buys during an uptrend when the price dips below its long-run average, and sells once a profit target is reached or on a sharp downturn while still in profit. Automatically hires brokers from the Bank's surplus to reduce transaction fees. Never dips into the Lucky Reserve.
+- Trades Bank stocks using a cost-averaging strategy: buys when a stock dips below its long-run resting price (lowering the weighted average cost with each purchase), and sells the entire position once the price recovers above that average by enough to cover transaction fees. Automatically hires brokers from the Bank's surplus to reduce fees. Never dips into the Lucky Reserve.
 - Optionally upgrades Market Offices inside the Bank to expand warehouse capacity, enabling larger and more profitable stock positions — each office level requires sacrificing some Cursors, which Auto Buy Buildings repurchases automatically.
 - Harvests garden plants near the end of their lifespan and replants the same species in place. Immortal plants are left untouched.
 - Optionally fills every garden plot with Golden clover, which stacks per tile to roughly double how often golden cookies appear — potentially the single largest passive income lever in the game. Requires the Turbo-charged soil upgrade and the Golden clover seed.
-- Places an efficient idle lineup in the Pantheon — Mokalsium in the diamond slot, Jeremy in the ruby slot — using real worship swaps. The jade slot is left empty on purpose.
-- Optionally keeps a $CPS \times 6000$ cookie reserve in your bank so golden "Lucky!" cookies always pay their maximum amount.
+- Optionally cross-pollinates plants in the garden to unlock high-value seeds (Golden clover, Shimmerlily, Elderwort) automatically, planting the required parents in a checkerboard layout and harvesting any mutations that appear. Requires Turbo-charged soil. A slow, idle process that can take hours per seed — the mod hides this feature once all three targets are unlocked.
+- Places a god lineup in the Pantheon that adapts to your active auto-click settings: golden-cookie gods (Selebrak, Vomitrax) when Golden Cookie auto-click is on, CpS gods (Mokalsium, Holobore) when it is off, and Muridal in jade when Big Cookie clicking is active. Uses real worship swaps.
+- Optionally keeps a $\text{rawCPS} \times 6000$ cookie reserve in your bank so golden "Lucky!" cookies always pay their maximum amount. Uses raw (unbuffed) CPS so the reserve stays stable during Frenzies.
 - Displays a profitability score on each building card in the shop so you can see at a glance what is worth buying.
 
 Every feature can be turned on or off individually. Nothing is forced. Options that depend on a game system you have not yet reached (such as Spells before you have a Wizard Tower, or Dragon before you have the right upgrade) are hidden from the panel and appear automatically once the requirement is met.

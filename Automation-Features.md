@@ -168,19 +168,21 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 **How it works:** The "One mind" upgrade comes with an in-game confirmation dialog. If this toggle is active and the upgrade appears in the store, Auto Buy Upgrades purchases it and automatically confirms the dialog on your behalf.
 
-> 🔍 Implementation: [`main.js` L449–L452](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L449-L452)
+**Wrath cookie bundling:** Once the Grandmapocalypse is underway — after "One mind" has been purchased and the angry grandmas appear — this toggle also activates the Wrath Cookie auto-click on your behalf the first time it detects the apocalypse state. The bundling happens once; if you turn Wrath Cookie off afterward, the mod respects that and does not re-enable it.
+
+> 🔍 Implementation: [`main.js` L1038–L1054](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L1038-L1054)
 
 ---
 
 ## Lucky Reserve
 
-**What it does:** A deliberate savings mode: when enabled, both auto-buy features pause all purchases until your cookie total exceeds $CPS \times 6000$, then spend only the surplus above that threshold. Any purchase that would dip the bank below the reserve is deferred.
+**What it does:** A deliberate savings mode: when enabled, both auto-buy features pause all purchases until your cookie total exceeds $\text{rawCPS} \times 6000$, then spend only the surplus above that threshold. Any purchase that would dip the bank below the reserve is deferred.
 
-**Why $CPS \times 6000$?** A golden "Lucky!" cookie pays out up to 15% of your current bank, capped at $CPS \times 6000$ cookies. Maintaining that reserve ensures every Lucky! you click pays its maximum possible amount. See [Auto Buy and Profitability](Auto-Buy-and-Profitability) for the full explanation.
+**Why $\text{rawCPS} \times 6000$?** A golden "Lucky!" cookie pays out up to 15% of your current bank, capped at $\text{rawCPS} \times 6000$ cookies. The mod uses your raw cookies-per-second — the base production rate without active buffs such as Frenzies or Elder Frenzies — so the reserve stays stable and does not balloon during a ×7 Frenzy. Maintaining that floor ensures every Lucky! you click pays its maximum possible amount. See [Auto Buy and Profitability](Auto-Buy-and-Profitability) for the full explanation.
 
 **Note:** Lucky Reserve slows both auto-buy features noticeably early in a run while the bank is building up. If you are not chasing golden cookies, leaving this off gives faster progression.
 
-> 🔍 Implementation: [`main.js` L453–L456](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L453-L456)
+> 🔍 Implementation: [`main.js` L1062–L1066](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L1062-L1066)
 
 ---
 
@@ -188,7 +190,7 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 ## Stock Market
 
-**What it does:** Trades stocks in the Bank minigame using a mean-reversion strategy. When a stock is trending upward and its current price is at least 10% below its long-run average value, the mod buys some shares. It exits a position in two situations: if the price has risen enough above what you paid (about 8% in Investor mode, about 15% otherwise), it takes profit and closes the position; alternatively, if the price is turning sharply downward while the position is still in profit, it sells to lock in the gain before the price falls further.
+**What it does:** Trades stocks in the Bank minigame using a cost-averaging (DCA) approach. For each stock, the mod tracks a weighted average purchase price. It buys when the current price dips below the stock's long-run resting value and the price has not been seen at this level before — lowering the position's average cost with each purchase. Once the price climbs back above that weighted average by a margin wide enough to cover transaction fees, the mod sells the entire position in one shot.
 
 **Note on timing:** The Bank minigame updates prices roughly once per minute and its trends play out over many minutes or hours. This is a slow, idle mechanic — meaningful gains build up over long sessions, not within a few minutes.
 
@@ -200,17 +202,21 @@ Turning on Dragon Sacrifice is an explicit opt-in: once active, the Dragon autom
 
 $$V_{\text{rest}} = 10 + 10 \times \text{id} + (L - 1)$$
 
-where $\text{id}$ is the building's position in the shop (0 for Cursors, 1 for Grandmas, and so on up to 18 for Cortex Bakers) and $L$ is your Bank's current level. Higher-tier buildings have higher resting prices. Buying when a stock is well below this value is the core of the mean-reversion logic.
+where $\text{id}$ is the building's position in the shop (0 for Cursors, 1 for Grandmas, and so on up to 18 for Cortex Bakers) and $L$ is your Bank's current level. Higher-tier buildings have higher resting prices. Buying when a stock is well below this value is the core of the strategy.
 
-**Buildings and upgrades come first:** Stock trading never competes with your growth. On each tick, if the auto-buy is about to spend cookies on a building or upgrade, the market skips buying entirely — it only invests the leftover surplus above the Lucky Reserve that the auto-buy will not use this tick. Purchases that raise your CPS always win the shared cookie pool over trading. Of whatever surplus is left, the mod invests at most 25% per tick. During the saving pause for a brand-new building type, however, the auto-buy is making no purchases — so the market can put the full idle surplus to work.
+**Transaction fees and the overhead factor:** The cost overhead per trade is $1 + 0.2 \times 0.95^{\text{brokers}}$, where each broker reduces the fee rate by 5%. The mod sells only when the current price is at or above the weighted average cost multiplied by that overhead factor plus a small safety margin, guaranteeing the trade is profitable after fees. On a price reversal — the stock switching to a sharp downward mode while still profitable — the mod also exits immediately to lock in the gain.
 
-**Brokers:** The mod automatically hires brokers from the Bank's spare cookies. Each broker reduces the base transaction fee (20%) by 5 percentage points, lowering what you pay on every buy order. Brokers are hired from surplus cookies that neither buildings nor upgrades have claimed.
+**The average cost is saved** with your Cookie Clicker save file and restored on reload, so the strategy resumes correctly after a game restart.
 
-**Selling is always allowed.** Selling only adds cookies, so it is never gated by the auto-buy. On a downward trend, every unit in a stock is sold if the current price is still above the average purchase price. If a position is underwater, the mod does nothing and waits for a recovery rather than locking in a loss.
+**Buildings and upgrades come first:** Stock trading never competes with your growth. On each tick, if the auto-buy is about to spend cookies on a building or upgrade, the market skips buying entirely — it only invests the leftover surplus above the Lucky Reserve that the auto-buy will not use this tick. Of whatever surplus is left, the mod invests at most 25% per tick. During the saving pause for a brand-new building type the auto-buy makes no purchases, so the market can put the full idle surplus to work.
+
+**Brokers:** The mod automatically hires brokers from the Bank's spare cookies. Each broker reduces the base transaction fee by 5 percentage points, lowering what you pay on every buy order and thinning the margin needed to turn a profit. Brokers are hired from surplus cookies that neither buildings nor upgrades have claimed.
+
+**Selling is always allowed.** Selling only adds cookies, so it is never gated by the auto-buy. If a position is underwater, the mod waits for a recovery rather than locking in a loss.
 
 **Note:** Stock prices are influenced by random events and are not fully predictable. This is a heuristic strategy, not a guarantee of profit.
 
-> 🔍 Implementation: [`src/toggles/market.js`](https://github.com/Fyrins/cookie-clicker-companion/blob/main/src/toggles/market.js)
+> 🔍 Implementation: [`main.js` L657–L700](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L657-L700)
 
 ---
 
@@ -264,19 +270,45 @@ For the full explanation including the frequency math and soil bonuses, see [Gol
 
 ---
 
+## Garden Breeder
+
+**What it does:** Cross-pollinates plants in your garden to unlock high-value seeds you do not yet own, working through a fixed priority list: Golden clover first, then Shimmerlily, then Elderwort. For each target, it plants the required parent species in a checkerboard layout — alternating parent plants and empty cells — so that as many empty spots as possible are surrounded by the right neighbors. When a new plant appears in an empty cell, the mod harvests it, which records the seed in your log. It then moves on to the next target.
+
+**This is a slow, long-idle feature.** Mutations happen at the garden's own tick rate — every 3 to 15 minutes depending on soil type — and the probability per empty cell per tick is very small (typically under 0.1%). Unlocking a single seed can take several hours or more of real time. The toggle is honest about this.
+
+**How often:** Checks roughly **twice per second**, but the garden only advances at its own slow tick rate.
+
+**Requirements:**
+- The Farm minigame must be unlocked (spend a sugar lump on your Farm).
+- The **"Turbo-charged soil"** upgrade must be owned, making planting free. Without it, each parent seed costs roughly $\text{rawCPS} \times 7500$ cookies to plant, which is far too expensive and would drain your bank.
+- This toggle hides itself automatically once all three target seeds (Golden clover, Shimmerlily, Elderwort) are unlocked.
+
+**Dependency chains:** Some target seeds require parents that are themselves uncommon. The mod resolves the full chain automatically: if you do not yet have Gildmillet (a prerequisite for Golden clover), the Breeder plants Thumbcorn and Cronerice first to unlock it, then continues up the chain.
+
+**Plot ownership:** While the Garden Breeder is active, it takes exclusive control of the garden plot. The Garden and Golden Clover Garden automations stand down and do not interfere. Once all three targets are unlocked and the toggle hides, the plot is returned to whichever of those features you have enabled.
+
+> 🔍 Implementation: [`main.js` L79–L84](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L79-L84) (dependency chains and target priority)
+
+---
+
 ## Pantheon
 
-**What it does:** Slots an efficient idle lineup in your Pantheon — Mokalsium (the Mother) in the diamond slot and Jeremy (Industry) in the ruby slot — and then becomes a permanent no-op once the lineup is in place.
+**What it does:** Places an efficient god lineup in your Pantheon based on which auto-click features are currently active, using real worship swaps. The lineup is re-evaluated each tick, so changing your active auto-click toggles will trigger the appropriate swaps to update the slots.
 
-**How often:** Checks roughly **twice per second**, but it acts at most twice total (one swap per slot).
+**Lineups by play style:**
+
+- **Golden Cookie auto-click on:** Selebrak (Seasons) in diamond for more frequent golden cookies; Vomitrax (Decadence) in ruby to extend their duration.
+- **Golden Cookie auto-click off:** Mokalsium (the Mother) in diamond for an ongoing milk bonus tied to your achievements; Holobore (Asceticism) in ruby for a base CpS multiplier. Holobore un-slots itself and refunds swaps the instant any golden cookie is clicked, so it is only safe when the Golden Cookie toggle is off.
+- **Big Cookie auto-click on (either golden setting):** Muridal (Labor) goes in the jade slot for extra click power.
+- **Big Cookie auto-click off + Golden Cookie off:** Jeremy (Industry) fills the jade slot instead.
+
+**How often:** Checks roughly **twice per second**, but each worship swap is spent at most once per slot change.
 
 **Requirements:** You must have unlocked the Temple minigame (spend a sugar lump on your Temple). The mod waits if you are out of worship swaps.
 
-**Why only two gods, and why is jade left empty?** The strongest idle candidate for the jade slot is Holobore, but Holobore un-slots itself and refunds all your swaps the instant a golden cookie is clicked — which the Golden Cookie automation does continuously. Every other reasonable jade god carries a net production penalty under this mod's setup. An empty jade slot is guaranteed to never hurt you.
+**Worship swaps:** Placing a god costs one real worship swap, exactly as if you had dragged it into position in the game's own Pantheon menu. Swaps recharge slowly (roughly 1 hour, 4 hours, and 16 hours per slot).
 
-**Worship swaps:** Placing a god costs one real worship swap, exactly as if you had dragged it into position in the game's own Pantheon menu. Swaps recharge slowly (roughly 1 hour, 4 hours, and 16 hours per slot). The mod places one god per tick, so the full lineup costs two swaps spread across two ticks. After that, the gods stay in place and nothing changes.
-
-> 🔍 Implementation: [`main.js` L337–L361](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L337-L361)
+> 🔍 Implementation: [`main.js` L884–L896](https://github.com/Fyrins/cookie-clicker-companion/blob/main/main.js#L884-L896)
 
 ---
 
@@ -296,12 +328,13 @@ For the full explanation including the frequency math and soil bonuses, see [Gol
 | Dragon Sacrifice | Permission flag | Allows Dragon to also advance through sacrifice levels (5–26) |
 | Dragon Aura | ~2×/sec | Dragon level ≥ 19 and Radiant Appetite not yet set (fires once) |
 | Spell | ~2×/sec | Magic meter full; outcome previewed as golden cookie |
-| Stock Market | ~2×/sec | Take profit once price clears purchase price by set margin (~8% Investor / ~15% otherwise); bail on sharp downturn while in profit; buy surplus the auto-buy will not spend this tick; hire brokers from spare cookies |
+| Stock Market | ~2×/sec | Sell full position when price exceeds weighted average cost × overhead; also sell on sharp downward reversal while in profit; buy surplus below resting value; hire brokers from spare cookies |
 | Market Offices | ~2×/sec | Next office level unlocked (sugar gate met) and toggle enabled (opt-in) |
 | Garden | ~2×/sec | Plant is mature and age ≥ 90 out of 100 |
 | Golden Clover Garden | ~2×/sec | Plot is empty or contains a non-immortal non-clover plant; requires Turbo-charged soil + Golden clover seed |
-| Pantheon | ~2×/sec | Target god not yet placed and a swap is available (fires at most twice) |
-| One Mind | Permission flag | Allows Auto Buy Upgrades to buy "One mind" |
-| Lucky Reserve | Modifier | Keeps $CPS \times 6000$ in bank; auto-buy and Stock Market spend the surplus |
+| Garden Breeder | ~2×/sec | Cross-pollinates plants to unlock Golden clover, Shimmerlily, Elderwort; requires Turbo-charged soil; hides when all three are unlocked |
+| Pantheon | ~2×/sec | God lineup set based on active auto-click toggles (golden + big cookie on/off); uses real worship swaps per slot change |
+| One Mind | Permission flag | Allows Auto Buy Upgrades to buy "One mind"; also activates Wrath Cookie once the Grandmapocalypse begins |
+| Lucky Reserve | Modifier | Keeps $\text{rawCPS} \times 6000$ in bank (uses raw CPS, stable during buffs); auto-buy and Stock Market spend the surplus |
 
 [← Home](Home)

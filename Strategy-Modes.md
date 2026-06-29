@@ -39,7 +39,7 @@ Your chosen mode is saved with your Cookie Clicker save file and restored the ne
 
 **What Investor enables, on top of building and upgrade auto-buy:**
 - Lucky Reserve — keeps $CPS \times 6000$ in the bank so every golden "Lucky!" cookie pays its maximum possible amount
-- Stock Market — trades aggressively, buying on dips and selling once a profit margin is reached (see [Automation Features — Stock Market](Automation-Features#stock-market))
+- Stock Market — uses a cost-averaging approach, buying on dips to lower the position's weighted average cost and selling the full position once the price recovers above that average with a margin to cover fees (see [Automation Features — Stock Market](Automation-Features#stock-market))
 - Market Offices — upgrades Bank warehouse capacity to allow larger stock positions
 - Pantheon — slots Mokalsium (the Mother) in the diamond seat to increase golden-cookie frequency
 
